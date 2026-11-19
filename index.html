@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전산팀 월간 실적보고 포털</title>
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css"
+        type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --surface-color: #ffffff;
+            --primary-color: #1e3a5f;
+            --accent-color: #2563eb;
+            --text-color: #1f2937;
+            --muted-color: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Paperlogy', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: #ffffff;
+            padding: 48px 24px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        main {
+            max-width: 960px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .section-block+.section-block {
+            margin-top: 48px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .report-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(30, 58, 95, 0.12);
+            border-color: var(--accent-color);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+        }
+
+        .badge {
+            background-color: #eff6ff;
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+
+        .badge-archive {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--muted-color);
+            margin-top: 6px;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            gap: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            border-top: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><i class="fa-solid fa-chart-line"></i> 전산팀 월간 실적보고</h1>
+        <p>완성된 HTML 보고서를 바로 열람할 수 있는 정적 페이지입니다.</p>
+    </header>
+
+    <main>
+        <section class="section-block">
+            <div class="section-title">
+                <i class="fa-regular fa-folder-open"></i>
+                <span>최신 보고서 목록 (2026년 11월)</span>
+            </div>
+
+            <div class="report-grid">
+                <a class="report-card" href="Reports/20261114_workmatrix/workmatrix.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge">2026.11</span>
+                            <span><i class="fa-solid fa-sitemap"></i> WorkMatrix</span>
+                        </div>
+                        <h2 class="card-title">2026년 11월 전산팀 월간 실적보고 — WorkMatrix</h2>
+                        <p class="card-desc">전사 업무분장 관리 시스템(WorkMatrix) 구축 및 구글 설문 연계·실시간 검색 실적 보고서</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>보고서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="report-card" href="Reports/20261118_checkbot/checkbot.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge">2026.11</span>
+                            <span><i class="fa-solid fa-bell"></i> 결재점검 알리미</span>
+                        </div>
+                        <h2 class="card-title">2026년 11월 전산팀 월간 실적보고 — 결재점검 알리미</h2>
+                        <p class="card-desc">전자결재 미결·지연 알림 자동화 및 기존 미결업무 서식 연계 대응 현황 보고서</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>보고서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-title">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>이전 보고서 및 교육 자료 아카이브 (2026년 4월~10월)</span>
+            </div>
+
+            <div class="report-grid">
+                <a class="report-card" href="Archive/20261015/naver_works_organization_duty_guide.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge badge-archive">2026.10</span>
+                            <span><i class="fa-solid fa-address-book"></i> 사용자 가이드</span>
+                        </div>
+                        <h2 class="card-title">네이버웍스 조직도 담당 업무 등록 및 검색 개선 가이드</h2>
+                        <p class="card-desc">네이버웍스 조직도 내 개인별 담당 업무 등록 및 검색 활용 안내 가이드</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>문서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="report-card" href="Archive/20260820/2026_08_it_monthly_report.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge badge-archive">2026.08</span>
+                            <span><i class="fa-solid fa-chart-column"></i> 월간 실적보고</span>
+                        </div>
+                        <h2 class="card-title">2026년 08월 전산팀 월간 실적보고</h2>
+                        <p class="card-desc">그룹웨어-ERP 연동, SSO 로그인, 보안 평가 및 원격제어(WAC) 구축 실적 보고</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>보고서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="report-card" href="Archive/20260730_approval_v46_edu/approval_v46_edu.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge badge-archive">2026.07</span>
+                            <span><i class="fa-solid fa-file-signature"></i> 사용자 교육</span>
+                        </div>
+                        <h2 class="card-title">그룹웨어(네이버웍스) V4.6 업데이트에 따른 사용자 가이드</h2>
+                        <p class="card-desc">전자결재 V4.6 버전 업그레이드 주요 변경 사항 및 사용자 안내 자료</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>문서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="report-card" href="Archive/20260710_plan/2026_it_plan_performance.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge badge-archive">2026.07</span>
+                            <span><i class="fa-solid fa-bullseye"></i> 사업계획 보고</span>
+                        </div>
+                        <h2 class="card-title">2026년 전산팀 사업계획 실적보고</h2>
+                        <p class="card-desc">2026년 전산팀 주요 사업계획 추진 현황 및 핵심 과제별 성과 보고서</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>보고서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="report-card" href="Archive/20260625_gw_continuity_edu/gw_continuity_edu.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge badge-archive">2026.06</span>
+                            <span><i class="fa-solid fa-shield-halved"></i> 업무 연속성</span>
+                        </div>
+                        <h2 class="card-title">그룹웨어 미결업무 연속성 관리 가이드</h2>
+                        <p class="card-desc">그룹웨어 장애·점검 시 미결업무 연속성 확보 및 대응 절차 안내 가이드</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>문서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="report-card" href="Archive/20260514_eduInfo/security_edu_20260501.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge badge-archive">2026.05</span>
+                            <span><i class="fa-solid fa-lock"></i> 보안 교육</span>
+                        </div>
+                        <h2 class="card-title">보안 취약 계정 및 비밀번호 관리 교육</h2>
+                        <p class="card-desc">취약 계정 점검, 안전한 비밀번호 설정 및 다중인증(MFA) 적용 보안 교육 자료</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>문서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a class="report-card" href="Archive/20260514_eduInfo/security_edu_20260401.html">
+                    <div>
+                        <div class="card-meta">
+                            <span class="badge badge-archive">2026.04</span>
+                            <span><i class="fa-solid fa-triangle-exclamation"></i> 보안 교육</span>
+                        </div>
+                        <h2 class="card-title">스미싱 및 사회공학적 공격 예방 교육</h2>
+                        <p class="card-desc">택배·과태료 사칭 스미싱 사례 분석 및 사회공학적 공격 예방 3대 수칙 교육</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>문서 열기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Monthly Report Studio · GitHub Pages 정적 배포 포털
+    </footer>
+</body>
+
+</html>
