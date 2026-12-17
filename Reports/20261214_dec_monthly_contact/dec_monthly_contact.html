@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12월 전산팀 월간보고 — 신규 사내 연락처(SJ Contact) 오픈 및 노후 웹 시스템 이관 안내</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+
+  <style>
+    /* ==========================================================================
+       1. 디자인 토큰 및 3종 발표 테마
+       ========================================================================== */
+    :root {
+      --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* 타이포그래피 7단계 표준 토큰 (발표/회의실 15px 본문 기준) */
+      --text-xs: 12px;                       /* 라벨 · 배지 · 주석 */
+      --text-sm: 13px;                       /* 목차 · 버튼 · 표 헤더 */
+      --text-base: 15px;                     /* 본문 · 리스트 · 표 */
+      --text-lg: 17px;                       /* 카드 제목 · 섹션 부제 */
+      --text-xl: 19px;                       /* 인용구 · 화면 제목 */
+      --text-2xl: 28px;                      /* 섹션 대제목 · KPI */
+      --text-3xl: 38px;                      /* 표지 메인 제목 */
+
+      --lh-tight: 1.25;
+      --lh-snug: 1.45;
+      --lh-normal: 1.7;
+
+      --fw-regular: 400;
+      --fw-medium: 500;
+      --fw-semibold: 600;
+      --fw-bold: 700;
+      --fw-extrabold: 800;
+
+      --sidebar-w: 284px;
+      --rail-w: 56px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+      --bg-canvas: #f8f8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f3f5;
+      --bg-sidebar: #ffffff;
+      --ink-strong: #111827;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --border-default: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #0f4c5c;
+      --accent-hover: #0a3642;
+      --accent-soft: #e6f2f5;
+      --accent-ink: #0f4c5c;
+
+      --status-done-bg: #ecfdf5;
+      --status-done-ink: #047857;
+      --status-wip-bg: #fffbeb;
+      --status-wip-ink: #b45309;
+      --status-warn-border: #f59e0b;
+      --status-danger-bg: #fef2f2;
+      --status-danger-ink: #b91c1c;
+      --status-neutral-bg: #f1f5f9;
+      --status-neutral-ink: #475569;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+    }
+
+    [data-theme="swiss"] {
+      --bg-canvas: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-sidebar: #f8fafc;
+      --ink-strong: #090d16;
+      --ink-body: #273244;
+      --ink-muted: #64748b;
+      --border-default: #e2e8f0;
+      --border-strong: #94a3b8;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-ink: #1d4ed8;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0b1117;
+      --bg-surface: #121a23;
+      --bg-subtle: #192330;
+      --bg-sidebar: #0e151d;
+      --ink-strong: #f8fafc;
+      --ink-body: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --border-default: #223042;
+      --border-strong: #33465e;
+
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-ink: #5eead4;
+
+      --status-done-bg: rgba(16, 185, 129, 0.14);
+      --status-done-ink: #34d399;
+      --status-wip-bg: rgba(245, 158, 11, 0.14);
+      --status-wip-ink: #fbbf24;
+      --status-warn-border: #d97706;
+      --status-danger-bg: rgba(239, 68, 68, 0.14);
+      --status-danger-ink: #f87171;
+      --status-neutral-bg: rgba(148, 163, 184, 0.14);
+      --status-neutral-ink: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       2. 기본 리셋 및 타이포그래피
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      font-weight: var(--fw-regular);
+      background: var(--bg-canvas);
+      color: var(--ink-body);
+      line-height: var(--lh-normal);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      padding: 0.1em 0.42em;
+      border-radius: 5px;
+      color: var(--accent-ink);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    button { font-family: var(--font-sans); cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* ==========================================================================
+       3. 전체화면 앱 셸 (사이드바 내부 통합 접기/펼치기)
+       ========================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns var(--transition);
+    }
+    body.menu-collapsed .app-shell { grid-template-columns: var(--rail-w) minmax(0, 1fr); }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 40;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border-default);
+      min-height: 76px;
+    }
+    body.menu-collapsed .sidebar-header { padding: 16px 8px; justify-content: center; align-items: center; }
+
+    .brand-block { min-width: 0; }
+    body.menu-collapsed .brand-block { display: none; }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.06em;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .brand-title { font-size: var(--text-base); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); word-break: keep-all; }
+
+    .menu-toggle-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-canvas);
+      color: var(--ink-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .menu-toggle-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    body.menu-collapsed .sidebar-nav { padding: 12px 8px; align-items: center; }
+
+    .nav-section-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 0 10px 6px;
+      text-transform: uppercase;
+    }
+    body.menu-collapsed .nav-section-label { display: none; }
+
+    .toc-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ink-muted);
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-item:hover { background: var(--bg-subtle); color: var(--ink-strong); }
+    .toc-item.active { background: var(--accent-soft); color: var(--accent-ink); border-left-color: var(--accent); }
+
+    .toc-num { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); line-height: 1.6; flex-shrink: 0; }
+    .toc-text-wrap { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .toc-label { font-size: var(--text-sm); font-weight: var(--fw-medium); line-height: var(--lh-snug); word-break: keep-all; }
+    .toc-item.active .toc-label { font-weight: var(--fw-semibold); }
+    .toc-layout-tag { display: none; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); }
+    body.blueprint-mode .toc-layout-tag { display: inline-block; }
+
+    body.menu-collapsed .toc-item { width: 38px; height: 38px; padding: 0; justify-content: center; align-items: center; border-left: none; }
+    body.menu-collapsed .toc-text-wrap { display: none; }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-default);
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-sidebar);
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    body.menu-collapsed .sidebar-footer { padding: 12px 8px; align-items: center; overflow: visible; }
+
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    body.menu-collapsed .control-group, body.menu-collapsed .util-row, body.menu-collapsed .tools-drawer { display: none; }
+    .control-label { font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--ink-muted); }
+
+    /* 설정·작성 도구 접이식 영역 (기본 접힘 — 발표 시 시선 방해 최소화) */
+    .tools-drawer {
+      border-top: 1px solid var(--border-default);
+      padding-top: 8px;
+    }
+    .tools-drawer-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 6px;
+      border-radius: 6px;
+      font-size: var(--text-xs);
+      font-weight: var(--fw-medium);
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .tools-drawer-summary::-webkit-details-marker { display: none; }
+    .tools-drawer-summary:hover { color: var(--ink-strong); background: var(--bg-subtle); }
+    .tools-drawer[open] .tools-drawer-summary { color: var(--ink-strong); margin-bottom: 10px; }
+    .tools-drawer-chevron { transition: transform 0.2s ease; flex-shrink: 0; opacity: 0.75; }
+    .tools-drawer[open] .tools-drawer-chevron { transform: rotate(180deg); }
+    .tools-drawer-body { display: flex; flex-direction: column; gap: 10px; }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      gap: 2px;
+    }
+    .seg-btn { padding: 7px 8px; border-radius: 6px; font-size: var(--text-sm); font-weight: var(--fw-medium); color: var(--ink-muted); text-align: center; transition: all 0.15s ease; }
+    .seg-btn.active { background: var(--bg-surface); color: var(--ink-strong); font-weight: var(--fw-semibold); box-shadow: var(--shadow-sm); }
+
+    .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .theme-chip {
+      padding: 6px;
+      border-radius: 7px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-canvas);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-medium);
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    .theme-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: var(--fw-semibold); }
+
+    .util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .util-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-canvas);
+      font-size: var(--text-sm);
+      font-weight: var(--fw-medium);
+      color: var(--ink-strong);
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .util-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .util-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: var(--fw-semibold); }
+    [data-theme="dark"] .util-btn.active { color: #0b1117; }
+
+    .rail-mini-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-canvas);
+      color: var(--ink-strong);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      align-items: center;
+      justify-content: center;
+    }
+    body.menu-collapsed .rail-mini-btn { display: inline-flex; }
+
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-default);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       4. 오른쪽 본문 스테이지 및 슬라이드 발표 모드
+       ========================================================================== */
+    .stage-main { width: 100%; min-width: 0; position: relative; display: flex; flex-direction: column; }
+    .stage-container { width: 100%; padding: clamp(32px, 4vw, 60px) clamp(24px, 4.5vw, 72px) 96px; }
+
+    .report-slide { width: 100%; margin-bottom: clamp(56px, 6vw, 88px); scroll-margin-top: 32px; transition: opacity 0.25s ease; }
+    body.focus-mode:not(.deck-mode) .report-slide:not(.is-active) { opacity: 0.25; }
+
+    .blueprint-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--accent-ink);
+    }
+    body.blueprint-mode .blueprint-banner { display: flex; }
+
+    .section-header {
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.08em;
+      color: var(--accent-ink);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: var(--text-2xl);
+      font-weight: var(--fw-extrabold);
+      color: var(--ink-strong);
+      letter-spacing: -0.025em;
+      line-height: var(--lh-tight);
+      word-break: keep-all;
+    }
+    .section-subtitle { margin-top: 8px; font-size: var(--text-lg); font-weight: var(--fw-regular); color: var(--ink-muted); line-height: var(--lh-snug); max-width: 78ch; word-break: keep-all; }
+
+    /* Deck Mode */
+    body.deck-mode { overflow: hidden; }
+    body.deck-mode .stage-main { height: 100vh; overflow: hidden; }
+    body.deck-mode .stage-container {
+      flex: 1;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      padding: clamp(28px, 3.5vw, 52px) clamp(24px, 4.5vw, 72px) 48px;
+    }
+    body.deck-mode .report-slide { display: none; margin-bottom: 0; animation: slideFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    body.deck-mode .report-slide.is-active { display: block; }
+    body.deck-mode .doc-footer { display: none; }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .deck-bar {
+      display: none;
+      height: 64px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      background: var(--bg-sidebar);
+      border-top: 1px solid var(--border-default);
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    body.deck-mode .deck-bar { display: flex; }
+
+    .deck-progress-track { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--border-default); }
+    .deck-progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .deck-meta { display: flex; align-items: center; gap: 14px; font-size: var(--text-sm); color: var(--ink-muted); min-width: 0; }
+    .deck-counter { font-family: var(--font-mono); font-weight: var(--fw-semibold); color: var(--ink-strong); font-size: var(--text-sm); }
+    .deck-current-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: var(--fw-medium); color: var(--ink-body); }
+
+    .deck-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .deck-btn {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--ink-strong);
+      font-size: var(--text-sm);
+      font-weight: var(--fw-semibold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .deck-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+    .deck-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    [data-theme="dark"] .deck-btn.primary { color: #0b1117; }
+    .deck-btn.primary:hover:not(:disabled) { background: var(--accent-hover); color: #ffffff; }
+    [data-theme="dark"] .deck-btn.primary:hover:not(:disabled) { color: #0b1117; }
+    .deck-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .deck-btn.is-active { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+    /* 스크롤 모드 전용 화면 하단 전체화면 전환 버튼 */
+    .scroll-fullscreen-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 20px;
+      z-index: 45;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--ink-strong);
+      font-size: var(--text-sm);
+      font-weight: var(--fw-semibold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.15s ease;
+    }
+    .scroll-fullscreen-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+    .scroll-fullscreen-btn.is-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    [data-theme="dark"] .scroll-fullscreen-btn.is-active { color: #0b1117; }
+    body.deck-mode .scroll-fullscreen-btn { display: none; }
+
+    /* ==========================================================================
+       5. 공통 컴포넌트 & 10종 장표 아키타입 스타일
+       ========================================================================== */
+    .status-pill {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-done { background: var(--status-done-bg); color: var(--status-done-ink); }
+    .status-wip { background: var(--status-wip-bg); color: var(--status-wip-ink); }
+    .status-danger { background: var(--status-danger-bg); color: var(--status-danger-ink); }
+    .status-neutral { background: var(--status-neutral-bg); color: var(--status-neutral-ink); }
+
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .clean-list li { position: relative; padding-left: 18px; font-size: var(--text-base); line-height: var(--lh-normal); color: var(--ink-body); word-break: keep-all; }
+    .clean-list li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+    .clean-list li strong { color: var(--ink-strong); font-weight: var(--fw-semibold); }
+
+    .callout-warn {
+      margin-top: 16px;
+      background: var(--status-wip-bg);
+      border: 1px solid var(--border-default);
+      border-left: 4px solid var(--status-warn-border);
+      border-radius: 0 9px 9px 0;
+      padding: 14px 18px;
+      font-size: var(--text-base);
+      color: var(--ink-strong);
+      line-height: var(--lh-normal);
+    }
+    .callout-warn strong { color: var(--status-wip-ink); font-weight: var(--fw-semibold); }
+
+    .auto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 18px; }
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feature-index { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--accent-ink); }
+    .feature-title { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); word-break: keep-all; }
+    .feature-body { font-size: var(--text-base); color: var(--ink-body); line-height: var(--lh-normal); word-break: keep-all; }
+
+    /* [0] Cover — 혼합 방식 (스크롤: 우측 핵심 요약 3종 / 슬라이드: 우측 클릭형 발표 목차) */
+    .cover-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-top: 5px solid var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.95fr);
+      overflow: hidden;
+      min-height: 360px;
+    }
+    body.deck-mode .cover-stage {
+      min-height: calc(100vh - 168px);
+    }
+
+    .cover-main {
+      padding: clamp(32px, 4vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      min-width: 0;
+    }
+    .cover-hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cover-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.1em;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+    }
+    .cover-title {
+      font-size: clamp(26px, 2.8vw, var(--text-3xl));
+      font-weight: var(--fw-extrabold);
+      color: var(--ink-strong);
+      letter-spacing: -0.03em;
+      line-height: 1.24;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .cover-title-subline {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72em;
+      font-weight: var(--fw-bold);
+      color: var(--ink-body);
+      letter-spacing: -0.02em;
+    }
+    .cover-subtitle {
+      font-size: var(--text-lg);
+      font-weight: var(--fw-regular);
+      color: var(--ink-muted);
+      line-height: 1.6;
+      max-width: 54ch;
+      word-break: keep-all;
+    }
+
+    /* 슬라이드 모드 전용 좌측 하단 핵심 키워드 (제목 중심 콤팩트 배치) */
+    .cover-main-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .cover-deck-highlights {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    body.deck-mode .cover-deck-highlights {
+      display: flex;
+    }
+    .cover-deck-hl-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.08em;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+    }
+    .cover-deck-hl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cover-deck-hl-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-left: 3px solid var(--accent);
+    }
+    .cover-deck-hl-num {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      color: var(--accent-ink);
+      flex-shrink: 0;
+    }
+    .cover-deck-hl-title {
+      font-size: var(--text-base);
+      font-weight: var(--fw-semibold);
+      color: var(--ink-strong);
+      line-height: var(--lh-snug);
+      word-break: keep-all;
+    }
+
+    /* 표지 좌측 하단 우측 정렬 작성 정보 (작성 부서 · 작성일자만 간결 배치) */
+    .cover-author-row {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .cover-author-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .cover-author-key {
+      font-size: var(--text-xs);
+      font-weight: var(--fw-medium);
+      color: var(--ink-muted);
+    }
+    .cover-author-val {
+      font-size: var(--text-sm);
+      font-weight: var(--fw-semibold);
+      color: var(--ink-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 표지 우측 패널 (스크롤: 핵심 키워드 3종 / 슬라이드: 발표 목차) */
+    .cover-side {
+      background: var(--bg-subtle);
+      border-left: 1px solid var(--border-default);
+      padding: clamp(28px, 3.4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .cover-side-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .cover-side-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.08em;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+    }
+    .cover-side-count {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    /* 모드별 자동 분기 */
+    .cover-panel-highlights { display: flex; flex-direction: column; gap: 12px; }
+    .cover-panel-agenda { display: none; flex-direction: column; gap: 8px; }
+    body.deck-mode .cover-panel-highlights { display: none; }
+    body.deck-mode .cover-panel-agenda { display: flex; }
+
+    .cover-hl-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cover-hl-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cover-hl-num {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      color: var(--accent-ink);
+      flex-shrink: 0;
+    }
+    .cover-hl-title {
+      font-size: var(--text-base);
+      font-weight: var(--fw-bold);
+      color: var(--ink-strong);
+      line-height: var(--lh-snug);
+      word-break: keep-all;
+    }
+    .cover-hl-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.5;
+      word-break: keep-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cover-agenda-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+    .cover-agenda-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(3px);
+    }
+    .cover-agenda-num {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      color: var(--accent-ink);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .cover-agenda-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cover-agenda-title {
+      font-size: var(--text-sm);
+      font-weight: var(--fw-bold);
+      color: var(--ink-strong);
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+    .cover-agenda-sub {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* [1] Executive */
+    .exec-lead { font-size: var(--text-lg); line-height: var(--lh-normal); color: var(--ink-strong); margin-bottom: 24px; word-break: keep-all; }
+    .exec-quote { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 20px 26px; border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: var(--text-xl); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); margin-bottom: 28px; word-break: keep-all; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .kpi-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+    .kpi-label { font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--ink-muted); }
+    .kpi-value { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: var(--text-2xl); font-weight: var(--fw-bold); color: var(--accent-ink); letter-spacing: -0.02em; line-height: var(--lh-tight); }
+    .kpi-desc { font-size: var(--text-sm); color: var(--ink-muted); line-height: var(--lh-snug); }
+
+    /* [2] Comparison */
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 22px; }
+    .compare-panel { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+    .compare-panel.is-after { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+    .compare-head { padding: 18px 24px; border-bottom: 1px solid var(--border-default); background: var(--bg-subtle); }
+    .compare-panel.is-after .compare-head { background: var(--accent-soft); }
+    .compare-tag { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+    .compare-panel.is-after .compare-tag { color: var(--accent-ink); }
+    .compare-heading { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); margin-top: 3px; }
+    .compare-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 16px; }
+    .compare-summary { font-size: var(--text-base); color: var(--ink-body); line-height: var(--lh-normal); word-break: keep-all; }
+
+    /* [3] Milestones */
+    .milestone-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-default); background: var(--bg-surface); font-size: var(--text-sm); font-weight: var(--fw-medium); color: var(--ink-muted); }
+    .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: var(--fw-semibold); }
+    [data-theme="dark"] .filter-pill.active { color: #0b1117; }
+    .milestone-stack { display: flex; flex-direction: column; gap: 18px; }
+    .milestone-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 24px 28px; }
+    .milestone-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    .milestone-title-group { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .milestone-num { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--accent-ink); flex-shrink: 0; }
+    .milestone-title { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); word-break: keep-all; }
+    .milestone-note { font-size: var(--text-xs); color: var(--ink-muted); margin-bottom: 12px; }
+    .milestone-summary { font-size: var(--text-base); color: var(--ink-body); line-height: var(--lh-normal); margin-bottom: 16px; word-break: keep-all; }
+    .subpoint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+    .subpoint-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: 9px; padding: 14px 16px; font-size: var(--text-base); line-height: var(--lh-normal); color: var(--ink-body); }
+    .subpoint-box strong { display: block; color: var(--ink-strong); font-weight: var(--fw-semibold); margin-bottom: 4px; }
+
+    /* [4] Architecture */
+    .flow-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-bottom: 24px; }
+    .flow-step { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+    .flow-badge { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-ink); align-self: flex-start; }
+    .flow-step-title { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); }
+    .flow-step-desc { font-size: var(--text-base); color: var(--ink-body); line-height: var(--lh-normal); word-break: keep-all; }
+    .spec-table-wrap { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow-x: auto; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+    .spec-table th, .spec-table td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+    .spec-table th { font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--ink-muted); background: var(--bg-subtle); white-space: nowrap; width: 22%; }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+
+    /* [5] Visual Stage */
+    .visual-stage-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .visual-frame { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .visual-canvas-wrap { position: relative; background: var(--bg-subtle); aspect-ratio: 16 / 10; width: 100%; overflow: hidden; cursor: zoom-in; display: flex; align-items: center; justify-content: center; }
+    .visual-canvas-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .visual-zoom-hint { position: absolute; right: 14px; bottom: 14px; background: rgba(15, 23, 42, 0.82); color: #ffffff; font-size: var(--text-xs); font-weight: var(--fw-medium); padding: 6px 12px; border-radius: 999px; pointer-events: none; }
+    .visual-frame-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--border-default); background: var(--bg-surface); flex-wrap: wrap; }
+    .visual-thumbs { display: flex; gap: 8px; overflow-x: auto; flex: 1 1 auto; min-width: 0; }
+    .visual-zoom-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--ink-strong); font-size: var(--text-xs); font-weight: var(--fw-semibold); white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    .visual-zoom-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .visual-thumb-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-canvas); font-size: var(--text-sm); font-weight: var(--fw-medium); color: var(--ink-muted); white-space: nowrap; }
+    .visual-thumb-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: var(--fw-semibold); }
+    .visual-inspector { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 24px 26px; display: flex; flex-direction: column; gap: 16px; }
+    .visual-caption-code { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--accent-ink); }
+    .visual-caption-title { font-size: var(--text-xl); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); word-break: keep-all; }
+    .visual-caption-desc { font-size: var(--text-base); color: var(--ink-body); line-height: var(--lh-normal); word-break: keep-all; }
+    .visual-actions { padding-top: 12px; border-top: 1px solid var(--border-default); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* [6] Roadmap */
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+    .roadmap-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .roadmap-phase { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--accent-ink); }
+
+    /* [7] Data Table */
+    .data-table-wrap { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow-x: auto; box-shadow: var(--shadow-sm); }
+    .data-table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+    .data-table thead th {
+      padding: 13px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-default);
+      font-size: var(--text-sm);
+      font-weight: var(--fw-semibold);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      text-align: left;
+    }
+    .data-table tbody td { padding: 14px 16px; border-bottom: 1px solid var(--border-default); color: var(--ink-body); vertical-align: middle; }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td { background: var(--bg-subtle); }
+    .data-table .col-right { text-align: right; }
+    .data-table .col-center { text-align: center; }
+    .data-table .col-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .data-table .col-highlight { font-weight: var(--fw-semibold); color: var(--accent-ink); background: var(--accent-soft); }
+    .mini-bar-wrap { display: flex; align-items: center; gap: 10px; min-width: 120px; }
+    .mini-bar-track { flex: 1; height: 7px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; border: 1px solid var(--border-default); }
+    .mini-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    /* [8] Timeline / Gantt */
+    .timeline-board { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow-x: auto; padding: 20px 22px; }
+    .timeline-grid { display: grid; gap: 10px; min-width: 680px; }
+    .timeline-header { display: grid; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border-default); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--ink-muted); }
+    .timeline-row { display: grid; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border-default); position: relative; }
+    .timeline-row:last-child { border-bottom: none; }
+    .timeline-label-cell { padding-right: 16px; }
+    .timeline-task-name { font-size: var(--text-base); font-weight: var(--fw-semibold); color: var(--ink-strong); line-height: var(--lh-snug); }
+    .timeline-task-owner { font-size: var(--text-xs); color: var(--ink-muted); margin-top: 2px; }
+    .timeline-track-area { position: relative; display: grid; align-items: center; height: 34px; background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / var(--cols) - 1px), var(--border-default) calc(100% / var(--cols) - 1px), var(--border-default) calc(100% / var(--cols))); border-radius: 6px; }
+    .timeline-bar {
+      height: 26px;
+      border-radius: 6px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semibold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+    }
+    .timeline-bar.done { background: var(--status-done-bg); color: var(--status-done-ink); border: 1px solid var(--status-done-ink); }
+    .timeline-bar.wip { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent); }
+    .timeline-bar.planned { background: var(--bg-subtle); color: var(--ink-muted); border: 1px dashed var(--border-strong); }
+    .timeline-today-line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--status-danger-ink); z-index: 3; pointer-events: none; }
+
+    /* [9] Issue Matrix */
+    .issue-list { display: flex; flex-direction: column; gap: 16px; }
+    .issue-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .issue-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .issue-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .issue-title { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); }
+    .issue-meta { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--ink-muted); display: flex; gap: 14px; align-items: center; }
+    .issue-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+    .issue-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: 8px; padding: 14px 16px; font-size: var(--text-base); line-height: var(--lh-normal); }
+    .issue-box-label { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--accent-ink); margin-bottom: 4px; }
+
+    /* [10] Gallery Grid */
+    .gallery-grid { display: grid; gap: 20px; }
+    .gallery-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+    .gallery-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .gallery-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .gallery-media { position: relative; aspect-ratio: 16 / 10; background: var(--bg-subtle); cursor: zoom-in; overflow: hidden; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border-default); }
+    .gallery-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .gallery-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .gallery-tag { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--fw-semibold); color: var(--accent-ink); }
+    .gallery-title { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--ink-strong); line-height: var(--lh-snug); }
+    .gallery-caption { font-size: var(--text-base); color: var(--ink-body); line-height: var(--lh-normal); }
+
+    .doc-footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-default); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--text-sm); color: var(--ink-muted); }
+
+    /* ==========================================================================
+       6. 모달 및 우측 플로팅 글꼴 크기 조정 패널
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 32px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      width: min(1200px, 100%);
+      max-height: 92vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head { padding: 14px 20px; border-bottom: 1px solid var(--border-default); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-title { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--ink-strong); }
+    .modal-body { flex: 1; overflow: auto; padding: 20px; background: var(--bg-canvas); }
+    .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border-default); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--text-sm); background: var(--bg-surface); }
+    .modal-foot strong { color: var(--ink-strong); font-weight: var(--fw-semibold); }
+
+    .catalog-target-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      font-size: var(--text-sm);
+      color: var(--ink-strong);
+    }
+    .catalog-select {
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: var(--fw-semibold);
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--accent);
+      background: var(--bg-surface);
+      color: var(--ink-strong);
+    }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .catalog-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .catalog-card.is-current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .wireframe-box {
+      height: 76px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+    .wf-row { display: flex; gap: 5px; width: 100%; }
+    .wf-block { background: var(--border-strong); border-radius: 3px; height: 10px; flex: 1; opacity: 0.7; }
+    .wf-block.accent { background: var(--accent); opacity: 0.85; }
+    .wf-block.tall { height: 28px; }
+
+    .schema-pre { width: 100%; max-height: 62vh; overflow: auto; background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; white-space: pre; }
+
+    /* 우측 슬림 플로팅 글꼴 크기 조정 패널 */
+    .typo-panel {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 76px;
+      width: min(352px, calc(100vw - 32px));
+      z-index: 90;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .typo-panel.open { display: flex; }
+    .typo-panel-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-sidebar);
+    }
+    .typo-panel-title { font-size: 14px; font-weight: 700; color: var(--ink-strong); }
+    .typo-panel-sub { font-size: 11.5px; color: var(--ink-muted); }
+    .typo-quick-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .typo-panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .typo-row {
+      padding: 10px 12px;
+      border: 1px solid var(--border-default);
+      border-radius: 9px;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .typo-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .typo-row-label { font-size: 13px; font-weight: 700; color: var(--ink-strong); }
+    .typo-row-desc { font-size: 11px; color: var(--ink-muted); line-height: 1.35; }
+    .typo-row-ctrl { display: flex; align-items: center; gap: 6px; }
+    .typo-slider { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .typo-step-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--ink-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .typo-step-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .typo-px-val { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent-ink); min-width: 38px; text-align: right; }
+    .typo-panel-foot {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .typo-action-box {
+      padding: 9px 10px;
+      border: 1px solid var(--border-default);
+      border-radius: 9px;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .typo-action-box.is-default { border-color: var(--accent); background: var(--accent-soft); }
+    .typo-action-label { font-size: 11.5px; font-weight: 700; color: var(--ink-strong); }
+    .typo-action-hint { font-size: 11px; color: var(--ink-muted); line-height: 1.4; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--ink-strong);
+      color: var(--bg-canvas);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: var(--text-sm);
+      font-weight: var(--fw-medium);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       7. 반응형 및 인쇄(PDF) 최적화
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .visual-stage-grid { grid-template-columns: 1fr; }
+      .cover-stage { grid-template-columns: 1fr; }
+      body.deck-mode .cover-stage { min-height: auto; }
+      .cover-side { border-left: none; border-top: 1px solid var(--border-default); }
+    }
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr !important; }
+      .mobile-topbar { display: flex; }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 86vw); transform: translateX(-100%); transition: transform var(--transition); box-shadow: var(--shadow-lg); }
+      body.mobile-menu-open .sidebar { transform: translateX(0); }
+      body.menu-collapsed .brand-block, body.menu-collapsed .toc-text-wrap, body.menu-collapsed .control-group, body.menu-collapsed .util-row { display: flex; }
+      body.menu-collapsed .tools-drawer { display: block; }
+      body.menu-collapsed .toc-item { width: 100%; height: auto; padding: 10px 12px; justify-content: flex-start; }
+      body.menu-collapsed .rail-mini-btn { display: none; }
+    }
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; overflow: visible !important; }
+      .sidebar, .mobile-topbar, .deck-bar, .scroll-fullscreen-btn, .blueprint-banner, .visual-thumbs, .visual-zoom-hint, .milestone-toolbar, .typo-panel { display: none !important; }
+      .app-shell { display: block !important; }
+      .stage-main, .stage-container { height: auto !important; overflow: visible !important; padding: 0 !important; }
+      .report-slide { display: block !important; opacity: 1 !important; page-break-after: always; margin-bottom: 32px !important; }
+      .report-slide:last-of-type { page-break-after: auto; }
+      .cover-stage { min-height: auto !important; }
+      .feature-card, .milestone-card, .compare-panel, .flow-step, .issue-card, .gallery-card, .cover-stage { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <button class="menu-toggle-btn" id="btnMobileMenu" aria-label="목차 열기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span id="mobileTitle" style="font-weight:var(--fw-bold); font-size:var(--text-base); color:var(--ink-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+    </div>
+    <button class="util-btn" id="btnMobileMode" style="padding:6px 10px; flex-shrink:0;">슬라이드 모드</button>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="보고서 목차 및 발표 설정">
+      <div class="sidebar-header">
+        <div class="brand-block">
+          <div class="brand-kicker" id="sideKicker"></div>
+          <div class="brand-title" id="sideTitle"></div>
+        </div>
+        <button class="menu-toggle-btn" id="btnToggleMenu" title="메뉴 접기 / 펼치기 (단축키 M)" aria-label="메뉴 접기 또는 펼치기">
+          <svg id="iconCollapse" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <polyline points="15 9 12 12 15 15"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="tocNav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="rail-mini-btn" id="btnRailMode" title="스크롤 / 슬라이드 모드 전환">SL</button>
+
+        <div class="control-group">
+          <div class="control-label">발표 보기 방식</div>
+          <div class="segmented" role="tablist">
+            <button class="seg-btn active" id="modeScroll" role="tab">스크롤 리포트</button>
+            <button class="seg-btn" id="modeDeck" role="tab">슬라이드 발표</button>
+          </div>
+        </div>
+
+        <details class="tools-drawer" id="toolsDrawer">
+          <summary class="tools-drawer-summary">
+            <span>설정 · 작성 도구</span>
+            <svg class="tools-drawer-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="tools-drawer-body">
+            <div class="control-group">
+              <div class="control-label">화면 테마</div>
+              <div class="theme-row">
+                <button class="theme-chip active" data-theme-set="editorial">에디토리얼</button>
+                <button class="theme-chip" data-theme-set="swiss">화이트</button>
+                <button class="theme-chip" data-theme-set="dark">다크</button>
+              </div>
+            </div>
+
+            <div class="util-row">
+              <button class="util-btn" id="btnFocus">포커스 모드</button>
+              <button class="util-btn" id="btnCatalog">장표 도감 (10)</button>
+            </div>
+
+            <div class="util-row">
+              <button class="util-btn" id="btnBlueprint">설계 모드</button>
+              <button class="util-btn" id="btnSchema">JSON 보기</button>
+            </div>
+
+            <div class="util-row">
+              <button class="util-btn" id="btnTypoPanel">글꼴 크기</button>
+              <button class="util-btn" onclick="window.print()">PDF 인쇄 / 저장</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <main class="stage-main">
+      <div class="stage-container" id="stageContainer"></div>
+
+      <div class="deck-bar" aria-label="슬라이드 발표 내비게이션">
+        <div class="deck-progress-track"><div class="deck-progress-fill" id="deckProgressFill"></div></div>
+        <div class="deck-meta">
+          <span class="deck-counter tabular" id="deckCounter">01 / 01</span>
+          <span class="deck-current-name" id="deckCurrentName">표지</span>
+        </div>
+        <div class="deck-controls">
+          <button class="deck-btn" id="btnDeckFullscreen" title="전체화면 전환 (단축키 F)">전체화면</button>
+          <button class="deck-btn" id="btnPrevSlide">이전</button>
+          <button class="deck-btn primary" id="btnNextSlide">다음 장표</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 스크롤 모드 전용 화면 하단 전체화면 전환 버튼 -->
+  <button class="scroll-fullscreen-btn" id="btnScrollFullscreen" title="전체화면 전환 (단축키 F)" aria-label="전체화면 전환">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <polyline points="9 21 3 21 3 15"></polyline>
+      <line x1="21" y1="3" x2="14" y2="10"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+    <span>전체화면</span>
+  </button>
+
+  <!-- 이미지 풀스크린 발표용 라이트박스 모달 -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title" id="lightboxTitle">첨부 화면 상세 보기</div>
+        <button class="deck-btn" id="btnCloseLightbox" style="padding:6px 12px;">닫기 (ESC)</button>
+      </div>
+      <div class="modal-body" id="lightboxBody" style="display:flex; align-items:center; justify-content:center; min-height:360px;"></div>
+      <div class="modal-foot">
+        <div id="lightboxCaption" style="max-width:78ch;"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="deck-btn" id="btnLightboxPrev" style="padding:6px 12px;">이전 이미지</button>
+          <button class="deck-btn" id="btnLightboxNext" style="padding:6px 12px;">다음 이미지</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10종 장표 도감 모달 -->
+  <div class="modal-backdrop" id="catalogModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title">장표 도감 (Layout Gallery · 10종 아키타입)</div>
+        <button class="deck-btn" id="btnCloseCatalog" style="padding:6px 12px;">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div class="catalog-target-bar">
+          <div>
+            <strong>변경할 섹션 선택:</strong>
+            <select id="catalogTargetSelect" class="catalog-select"></select>
+          </div>
+          <span style="font-size:12.5px; color:var(--ink-muted);">원하는 장표의 「변경 요청 복사」를 눌러 채팅창에 붙여넣으세요.</span>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON 스키마 확인 및 복사 모달 -->
+  <div class="modal-backdrop" id="schemaModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width:960px;">
+      <div class="modal-head">
+        <div class="modal-title">동적 리포트 JSON 데이터 구조</div>
+        <div style="display:flex; gap:8px;">
+          <button class="deck-btn primary" id="btnCopySchema" style="padding:6px 12px;">JSON 복사</button>
+          <button class="deck-btn" id="btnCloseSchema" style="padding:6px 12px;">닫기</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <pre class="schema-pre" id="schemaPre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 우측 슬림 플로팅 글꼴 크기 조정 패널 (실시간 미리보기 + Antigravity 명령어 복사) -->
+  <aside class="typo-panel" id="typoPanel" aria-label="글꼴 크기 설정">
+    <div class="typo-panel-head">
+      <div>
+        <div class="typo-panel-title">글꼴 크기 설정</div>
+        <div class="typo-panel-sub">조정 즉시 본문에 실시간 반영됩니다.</div>
+      </div>
+      <button class="deck-btn" id="btnCloseTypo" style="padding:4px 10px; font-size:12px;">닫기</button>
+    </div>
+    <div class="typo-quick-bar">
+      <span style="font-size:12px; font-weight:700; color:var(--ink-strong);">전체 일괄</span>
+      <div style="display:flex; gap:5px;">
+        <button class="deck-btn" id="btnTypoAllDown" style="padding:4px 9px; font-size:12px;">-1px</button>
+        <button class="deck-btn" id="btnTypoAllUp" style="padding:4px 9px; font-size:12px;">+1px</button>
+        <button class="deck-btn" id="btnTypoReset" style="padding:4px 9px; font-size:12px;">초기화</button>
+      </div>
+    </div>
+    <div class="typo-panel-body" id="typoPanelBody"></div>
+    <div class="typo-panel-foot">
+      <div class="typo-action-box">
+        <div class="typo-action-label">① 현재 보고서에만 반영</div>
+        <div class="typo-action-hint">이 보고서에만 적용하고, Antigravity에서 <code>*_data.json</code>에 반영할 명령을 복사합니다.</div>
+        <button class="deck-btn" id="btnTypoCopyCurrent" style="justify-content:center; width:100%; padding:7px 10px; font-size:12px;">현재 보고서 반영 명령 복사</button>
+      </div>
+      <div class="typo-action-box is-default">
+        <div class="typo-action-label">② 템플릿 기본값(Default)으로 저장</div>
+        <div class="typo-action-hint">앞으로 만들 모든 보고서의 기본 크기로 반영하도록 <code>report_shell.html</code> 수정 명령을 복사합니다.</div>
+        <button class="deck-btn primary" id="btnTypoCopyTemplate" style="justify-content:center; width:100%; padding:7px 10px; font-size:12px;">템플릿(Default) 반영 명령 복사</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       [단일 데이터 슬롯] build_report.py가 검증된 JSON을 여기에 안전 주입합니다.
+       ========================================================================== -->
+  <script id="report-data" type="application/json">{
+  "meta": {
+    "kicker": "MONTHLY IT REPORT · 2026.12",
+    "shortTitle": "12월 전산팀 월간보고",
+    "title": "12월 전산팀 월간보고 — 신규 사내 연락처(SJ Contact) 오픈 및 노후 웹 시스템 이관 안내",
+    "subtitle": "네이버웍스 통합 인증 기반의 안전하고 편리한 신규 사내 연락처 오픈과 노후 웹 시스템의 단계적 전환·이관 보고",
+    "info": [
+      {
+        "label": "작성 부서",
+        "value": "경영지원본부 전산팀"
+      },
+      {
+        "label": "작성일자",
+        "value": "2026년 12월 14일"
+      },
+      {
+        "label": "발표 대상",
+        "value": "경영진 및 전 임직원"
+      },
+      {
+        "label": "대상 서비스",
+        "value": "SJ Contact (신규 사내 연락처)"
+      },
+      {
+        "label": "전환 일정",
+        "value": "12월 24일까지 링크 사전 대체 · 신규 오픈 시 기존 시스템 즉시 종료"
+      }
+    ],
+    "footerLeft": "© 2026 경영지원본부 전산팀",
+    "footerRight": "12월 전산팀 월간보고 — 신규 사내 연락처(SJ Contact) 오픈 및 노후 웹 시스템 이관 안내"
+  },
+  "sections": [
+    {
+      "id": "sec-summary",
+      "layout": "executive",
+      "eyebrow": "SECTION 01 · EXECUTIVE SUMMARY",
+      "title": "종합 요약 및 핵심 변화",
+      "subtitle": "노후화된 사내 웹 시스템을 안전하게 정리하고, 임직원 누구나 쉽고 빠르게 소통할 수 있는 신규 사내 연락처를 선보입니다.",
+      "lead": "전산팀은 사내 보안 강화 활동의 일환으로 <strong>외부에 노출된 노후 서버의 서비스를 단계적으로 종료<\/strong>하고 있습니다. 이 과정에서 기존 구형 연락처의 보안 취약점을 해소하고 임직원 업무 편의성을 높이기 위해 <strong>신규 사내 연락처(SJ Contact)<\/strong>를 구축하였으며, 특히 서비스 정리 과정에서 생산팀 및 유관부서가 실사용 중인 기능을 확인하여 이관 대상에 포함하고 업무 공백 없이 전환 작업을 착수하였습니다. 신규 서비스는 네이버웍스 통합 인증(SSO)을 통해 사내에서는 별도 로그인 없이 자동 접속되며, 외부에서는 2차 인증을 거쳐 보안을 한층 강화한 것이 특징입니다.",
+      "quote": "사내에서는 비밀번호 입력 없이 1초 만에 접속하고, 외부에서는 2차 인증으로 안전하게 보호되는 새로운 사내 연락처를 만나보세요.",
+      "kpis": [
+        {
+          "label": "접속 및 보안 체계",
+          "value": "네이버웍스 통합 인증",
+          "desc": "사내 자동 로그인 지원 및 사외 접속 시 2차 인증 필수 적용"
+        },
+        {
+          "label": "연락처 조회 대상",
+          "value": "전 사원 오픈",
+          "desc": "네이버웍스 미사용자를 포함한 전 사원 정보 조회 가능"
+        },
+        {
+          "label": "시스템 접속 권한",
+          "value": "관리직군(인가 사용자)",
+          "desc": "통합 인증을 거친 네이버웍스 사용 관리직군에 한해 접속 허용"
+        },
+        {
+          "label": "기존 시스템 종료",
+          "value": "신규 오픈 시 즉시 종료",
+          "desc": "12월 24일까지 관련 링크 사전 대체 후, 신규 오픈과 동시에 기존 페이지 접속 종료"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "편리함과 보안의 조화",
+          "body": "네이버웍스 계정을 보유한 임직원은 사내에서 별도 비밀번호 입력 없이 즉시 접속하며, 외부 접속 시 2차 인증으로 사내 정보 유출 위험을 차단합니다."
+        },
+        {
+          "title": "유관부서 실사용 기능 이관 착수",
+          "body": "외부 노출 노후 서버의 서비스 종료 과정에서 파악된 생산팀 및 유관부서 사용 기능을 이관 대상으로 포함하여 안정적인 서비스 전환을 진행 중입니다."
+        },
+        {
+          "title": "직관적인 화면과 초성 검색",
+          "body": "PC 3단 화면과 모바일 원터치 연결, 한글 초성 즉시 검색으로 원하는 동료의 연락처를 가장 빠르게 찾을 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-background",
+      "layout": "comparison",
+      "eyebrow": "SECTION 02 · AS-IS VS TO-BE",
+      "title": "추진 배경 및 변화",
+      "subtitle": "노후 웹 시스템의 보안 리스크를 해소하고, 사내·외 어디서나 쾌적한 연락처 환경을 제공합니다.",
+      "before": {
+        "tag": "AS-IS",
+        "title": "노후 웹 시스템 및 구형 연락처의 제약",
+        "summary": "노후화된 사내 웹 환경 유지로 인한 보안 우려와 제한적인 이용 편의성",
+        "points": [
+          "<strong>보안 취약점 존재:<\/strong> 노후화된 사내 웹 시스템에 별도의 최신 통합 인증 체계가 없어 외부 접근 및 권한 관리에 리스크 존재",
+          "<strong>불편한 화면 구성 및 사진 로딩 부담:<\/strong> 구형 화면 구조로 인해 PC와 모바일에서 찾기 불편하며, 기존 개인사진(증명사진) 로딩으로 인한 속도 저하 및 미등록 공백 발생",
+          "<strong>일부 정보 확인 제한:<\/strong> 기존 정책상 일부 직급에 한해 휴대전화 확인이 제한되어 신속한 사내 소통에 어려움 발생",
+          "<strong>유관부서 사용분 파악:<\/strong> 전산팀의 보안 강화 활동으로 외부에 노출된 노후 서버의 서비스를 종료하는 과정에서 생산팀 등 유관부서가 기존 페이지를 업무에 활용 중임을 확인"
+        ]
+      },
+      "after": {
+        "tag": "TO-BE",
+        "title": "통합 인증 보안과 직관적 화면을 갖춘 SJ Contact",
+        "summary": "인가된 사용자에게만 안전하게 열리며, 전 사원 정보를 빠르고 편리하게 조회",
+        "points": [
+          "<strong>인가 사용자 전용 보안 접속:<\/strong> 네이버웍스 통합 인증(SSO)을 통과한 인가 사용자만 접속 가능하며, 외부 접속 시 2차 인증으로 보안 강화",
+          "<strong>전 사원 정보 조회 지원:<\/strong> 기존 네이버웍스 미사용자를 포함한 전 사원의 연락처 정보를 누락 없이 깔끔하게 확인 가능",
+          "<strong>이름 기반 아이콘 & 즉각적인 초성 검색:<\/strong> 기존 개인사진을 깔끔한 이름 형태의 아이콘으로 변경해 로딩 속도와 개인정보 보호를 강화하고, 초성(예: ㅎㄱㄷ) 검색 및 모바일 원터치 연결 제공",
+          "<strong>노후 기능의 체계적 이관:<\/strong> 생산팀 등 유관부서 사용 기능을 신규 환경으로 안전하게 이관하여 외부 노출 노후 서버 서비스 종료 일정에 맞춰 전환"
+        ]
+      }
+    },
+    {
+      "id": "sec-sso-access",
+      "layout": "architecture",
+      "eyebrow": "SECTION 03 · ACCESS & SECURITY",
+      "title": "통합 인증(SSO) 접속 및 보안·권한 기준",
+      "subtitle": "사내에서는 간편하게 자동 접속하고, 외부에서는 2차 인증으로 사내 임직원 정보를 철저히 보호합니다.",
+      "steps": [
+        {
+          "step": "STEP 01",
+          "title": "신규 페이지 접속",
+          "desc": "사내 포털 또는 즐겨찾기 링크를 통해 신규 사내 연락처(SJ Contact)에 접속합니다. (기존 링크는 사전 대체 예정)"
+        },
+        {
+          "step": "STEP 02",
+          "title": "네이버웍스 통합 인증(SSO)",
+          "desc": "별도의 신규 아이디·비밀번호를 만들 필요 없이 기존 네이버웍스 계정으로 본인 여부를 자동 확인합니다."
+        },
+        {
+          "step": "STEP 03",
+          "title": "환경별 보안 검증",
+          "desc": "사내 네트워크에서는 비밀번호 입력 없이 바로 자동 접속되며, 사외(외부)에서 접속할 때는 네이버웍스 2차 인증을 완료해야 접속됩니다."
+        },
+        {
+          "step": "STEP 04",
+          "title": "전 사원 연락처 조회",
+          "desc": "인증이 완료된 관리직군 임직원은 네이버웍스 미사용자를 포함한 전 사원의 부서·내선·휴대전화·이메일 정보를 안전하게 조회합니다."
+        }
+      ],
+      "specs": [
+        {
+          "key": "접속 가능 대상",
+          "value": "네이버웍스를 사용하는 관리직군 임직원 (통합 인증 통과 시 이용 가능)"
+        },
+        {
+          "key": "조회 가능 정보",
+          "value": "관리직군 및 기존 네이버웍스 미사용자를 포함한 전 사원 연락처 정보"
+        },
+        {
+          "key": "사내 접속 방식",
+          "value": "별도 비밀번호 입력 없는 간편 자동 접속"
+        },
+        {
+          "key": "사외 접속 방식",
+          "value": "네이버웍스 2차 인증 필수 적용 (보안 강화)"
+        },
+        {
+          "key": "정보 원천 및 수정",
+          "value": "사내 인사(ERP) 데이터 연동 — 수정 필요 시 인사관리 데이터 담당자에게 요청"
+        }
+      ]
+    },
+    {
+      "id": "sec-ui-pc",
+      "layout": "visual-stage",
+      "eyebrow": "SECTION 04 · PC INTERFACE GUIDE",
+      "title": "PC 화면으로 보는 신규 기능 안내",
+      "subtitle": "첫 로그인부터 조직도 탐색, 초성 검색, 상세 명함 확인까지 PC 화면으로 미리 살펴봅니다.",
+      "slides": [
+        {
+          "code": "SCREEN 01",
+          "tabLabel": "통합 로그인",
+          "title": "누구나 한눈에 이해하는 깔끔한 통합 로그인 화면",
+          "src": "images/01_login.png",
+          "description": "신규 사내 연락처에 처음 접속하면 사내 통합 인증 안내 화면이 나타납니다. 별도의 회원가입이나 새 비밀번호 설정 없이 평소에 사용하시는 네이버웍스 계정으로 안전하게 로그인하실 수 있으며, 사내에서는 자동으로 인증이 연결됩니다.",
+          "callouts": [
+            "<strong>별도 계정 생성 불필요:<\/strong> 기존 네이버웍스 계정 그대로 사용",
+            "<strong>강화된 접속 보안:<\/strong> 비인가 외부 접근 원천 차단 및 사외 접속 시 2차 인증 자동 연동"
+          ]
+        },
+        {
+          "code": "SCREEN 02",
+          "tabLabel": "3단 기본 화면",
+          "title": "좌측 조직도 · 중앙 직원 목록 · 우측 상세 프로필의 3단 구성",
+          "src": "images/02_pc_main.png",
+          "description": "화면을 이동할 필요 없이 한눈에 전체 조직과 직원 정보를 확인할 수 있습니다. 좌측에서 본부와 팀을 선택하면 중앙에 해당 부서원 목록이 즉시 나타나며, 직원을 클릭하면 우측에 명함 형태의 상세 프로필이 펼쳐집니다. 특히 기존 구형 연락처의 개인사진 대신 깔끔한 이름 형태의 아이콘을 적용하여, 개인정보 보호와 빠른 화면 로딩을 동시에 구현했습니다.",
+          "callouts": [
+            "<strong>이름 기반 아이콘 적용:<\/strong> 기존 개인사진 대신 이름 형태 아이콘으로 통일감 있는 화면 및 빠른 응답 속도 확보",
+            "<strong>즉각적인 화면 전환:<\/strong> 페이지 새로고침 없이 부서 이동 및 직원 선택 즉시 전환",
+            "<strong>명함형 상세 정보:<\/strong> 이름·직급·내선번호·휴대전화·이메일을 명함처럼 깔끔하게 정돈"
+          ]
+        },
+        {
+          "code": "SCREEN 03",
+          "tabLabel": "초성 검색·즐겨찾기",
+          "title": "키보드 입력과 동시에 찾아주는 초성 검색 및 자주 찾는 동료 관리",
+          "src": "images/03_pc_search.png",
+          "description": "성함 전체를 입력하지 않아도 한글 초성(예: ㄱㅊㅅ)이나 부서명, 전화번호 뒷자리만으로 원하는 동료를 0초 만에 찾아줍니다. 자주 연락하는 동료는 별표(즐겨찾기)로 등록해 상단에서 바로 확인할 수 있습니다.",
+          "callouts": [
+            "<strong>통합 실시간 검색:<\/strong> 한글 초성·성명·부서·직급·내선·휴대전화 즉시 필터링",
+            "<strong>원클릭 복사:<\/strong> 전화번호·이메일 원클릭 복사로 메신저 및 메일 작성 시 즉시 붙여넣기"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-ui-mobile",
+      "layout": "visual-stage",
+      "eyebrow": "SECTION 05 · MOBILE & THEME GUIDE",
+      "title": "모바일·편의 기능 화면 안내",
+      "subtitle": "외근·출장 중에도 스마트폰에서 터치 한 번으로 전화를 걸고, 눈이 편안한 화면 테마를 선택할 수 있습니다.",
+      "slides": [
+        {
+          "code": "SCREEN 04",
+          "tabLabel": "모바일 화면",
+          "title": "스마트폰 화면에 최적화된 이름 검색·조직도·즐겨찾기 탭",
+          "src": "images/04_mobile_view.png",
+          "description": "작은 화면에서도 불편함이 없도록 모바일 전용 화면을 제공합니다. 하단 탭을 통해 이름 검색, 조직도, 즐겨찾기를 손쉽게 오갈 수 있으며, 직원을 선택하면 하단 창이 올라와 터치 한 번으로 바로 전화 걸기, 문자 보내기, 메일 쓰기가 가능합니다.",
+          "callouts": [
+            "<strong>외근·출장지 지원:<\/strong> 외부에서도 2차 인증을 거쳐 안전하게 사내 연락처 조회",
+            "<strong>원터치 연락 연결:<\/strong> 번호를 외우거나 복사할 필요 없이 바로 전화·문자 연결"
+          ]
+        },
+        {
+          "code": "SCREEN 05",
+          "tabLabel": "다크·라이트 테마",
+          "title": "근무 환경과 취향에 맞게 고르는 밝은 화면 · 어두운 화면",
+          "src": "images/05_theme_mode.png",
+          "description": "장시간 모니터를 보시는 임직원의 눈의 피로를 덜어드리기 위해 밝은 화면(라이트), 어두운 화면(다크), 기기 설정 자동 연동 모드를 지원합니다. 우측 상단 버튼 한 번으로 즉시 전환되며 선택한 설정은 다음 접속 시에도 유지됩니다.",
+          "callouts": [
+            "<strong>높은 가독성:<\/strong> 시인성이 높은 글꼴과 숫자 정렬 적용으로 전화번호 오인 방지",
+            "<strong>다크 모드 지원:<\/strong> 야간 근무 및 모바일 환경에서 눈부심을 줄여주는 어두운 화면 기본 제공"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-ui-compare",
+      "layout": "gallery-grid",
+      "eyebrow": "SECTION 06 · QUICK GUIDE GALLERY",
+      "title": "한눈에 보는 이용 가이드",
+      "subtitle": "주요 화면별 핵심 사용법을 한눈에 비교하여 처음 접속하시는 분도 바로 활용하실 수 있습니다.",
+      "columns": 2,
+      "items": [
+        {
+          "tag": "STEP 01 · 로그인",
+          "title": "1단계 · 네이버웍스 통합 로그인",
+          "src": "images/01_login.png",
+          "caption": "사내에서는 자동 접속, 외부에서는 2차 인증으로 안전하게 시작합니다.",
+          "points": [
+            "별도 아이디·비밀번호 생성 없이 네이버웍스 계정 그대로 사용"
+          ]
+        },
+        {
+          "tag": "STEP 02 · 검색",
+          "title": "2단계 · 초성 및 조직도 즉시 검색",
+          "src": "images/03_pc_search.png",
+          "caption": "초성이나 부서명 입력만으로 전 사원 중 원하는 대상을 즉시 찾습니다.",
+          "points": [
+            "한글 초성·이름·부서·내선·휴대전화 통합 검색"
+          ]
+        },
+        {
+          "tag": "STEP 03 · 상세 확인",
+          "title": "3단계 · 우측 명함형 상세 정보",
+          "src": "images/02_pc_main.png",
+          "caption": "이름 기반 아이콘과 함께 내선·휴대전화·이메일 확인 및 원클릭 복사를 지원합니다.",
+          "points": [
+            "클릭 한 번으로 전화번호·이메일 복사"
+          ]
+        },
+        {
+          "tag": "STEP 04 · 모바일",
+          "title": "4단계 · 모바일 원터치 전화·문자",
+          "src": "images/04_mobile_view.png",
+          "caption": "외근·현장에서도 스마트폰으로 즉시 통화 및 문자 발송이 가능합니다.",
+          "points": [
+            "모바일 전용 하단 시트에서 전화·문자·메일 바로 연결"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-migration-roadmap",
+      "layout": "roadmap",
+      "eyebrow": "SECTION 07 · MIGRATION ROADMAP",
+      "title": "외부 노출 노후 서버 서비스 종료 · 유관부서 이관 및 12월 전환 일정",
+      "subtitle": "전산팀 보안 활동에 따라 외부에 노출된 노후 서버의 서비스를 안전하게 종료하고, 생산팀 등 유관부서 실사용 기능을 빠짐없이 이관합니다.",
+      "phases": [
+        {
+          "phase": "PHASE 01 · 12월 초 ~ 중순",
+          "title": "노후 서버 서비스 점검 및 이관 대상 발굴",
+          "status": "done",
+          "statusText": "완료",
+          "items": [
+            "전산팀 보안 활동의 일환으로 <strong>외부에 노출된 노후 서버의 서비스 종료<\/strong>를 추진하던 중, <strong>생산팀 및 유관부서에서 실제 사용 중인 기능<\/strong>을 사전에 파악",
+            "단순 종료 시 업무 차질이 발생하지 않도록 해당 사용분을 이관 대상에 공식 포함하여 신규 환경으로 이관 작업 착수"
+          ]
+        },
+        {
+          "phase": "PHASE 02 · ~12/24",
+          "title": "신규 연락처 오픈 준비 및 사내 링크 사전 대체",
+          "status": "wip",
+          "statusText": "진행 중",
+          "items": [
+            "네이버웍스 통합 인증 연동 및 신규 사내 연락처(SJ Contact) 오픈 준비",
+            "기존 구형 페이지 접속 종료에 앞서 사내 포털·업무 메뉴 등 <strong>관련 링크를 신규 페이지로 사전 대체<\/strong>하여 혼선 최소화"
+          ]
+        },
+        {
+          "phase": "PHASE 03 · 신규 오픈 시 즉시 종료",
+          "title": "유관부서 이관 완료 및 기존 시스템 즉시 종료",
+          "status": "planned",
+          "statusText": "예정",
+          "items": [
+            "생산팀 및 유관부서 이관 대상 기능 전환 검증 완료",
+            "<strong>신규 사내 연락처 오픈과 동시에 기존 구형 페이지 접속 즉시 종료(접속 불가)<\/strong> 및 외부 노출 노후 서버 서비스 안전 종료"
+          ]
+        }
+      ],
+      "closingNote": "<strong>운영 전환 안내:<\/strong> 기존 즐겨찾기나 사내 링크를 사용하시던 임직원분들께서는 12월 24일까지 교체되는 신규 링크를 이용해 주시기 바라며, 생산팀 등 유관부서 사용 기능은 이관 완료 및 검증 후 전환되므로 현장 업무에 차질이 없도록 지원하겠습니다."
+    },
+    {
+      "id": "sec-notice-policy",
+      "layout": "issue-matrix",
+      "eyebrow": "SECTION 08 · NOTICE & COOPERATION",
+      "title": "임직원 필수 안내 및 협조 요청",
+      "subtitle": "원활한 서비스 이용과 정확한 사내 정보 유지를 위해 아래 세 가지 운영 기준을 꼭 확인해 주시기 바랍니다.",
+      "items": [
+        {
+          "severity": "high",
+          "severityText": "필수 안내",
+          "title": "안내 1 · 연락처 및 인사 정보 수정 창구 안내 (중요)",
+          "cause": "신규 사내 연락처는 전산팀이 임의로 정보를 입력하는 방식이 아니라, 사내 인사(ERP) 데이터를 원천으로 자동 연동됩니다.",
+          "action": "본인의 휴대전화 번호, 내선번호, 부서, 직급 등 정보 수정이 필요한 경우 전산팀이 아닌 인사관리 데이터 담당자에게 수정을 요청해 주시기 바랍니다.",
+          "owner": "인사관리 데이터 담당자",
+          "due": "상시 적용",
+          "status": "open"
+        },
+        {
+          "severity": "medium",
+          "severityText": "보안 정책",
+          "title": "안내 2 · 개인정보 보안을 위한 접속 권한 개선 안내",
+          "cause": "사내 소통을 돕기 위해 기존 네이버웍스 미사용자를 포함한 전 사원(관리직군 포함)의 연락처 정보가 등록되어 조회됩니다.",
+          "action": "임직원 개인정보 보호와 보안 강화를 위해, 네이버웍스 통합 인증을 거친 네이버웍스 사용 관리직군만 접속할 수 있도록 보안 체계를 개선하였습니다.",
+          "owner": "경영지원본부 전산팀",
+          "due": "오픈 즉시 적용",
+          "status": "open"
+        },
+        {
+          "severity": "medium",
+          "severityText": "전환 안내",
+          "title": "안내 3 · 신규 오픈 시 기존 구형 페이지 즉시 종료 및 링크 사전 대체",
+          "cause": "전산팀 보안 활동에 따른 외부 노출 노후 서버 서비스 종료 일정에 맞춰, 12월 24일까지 관련 링크를 사전 대체한 뒤 신규 사내 연락처 오픈 시 기존 구형 페이지는 즉시 접속이 종료(불가)됩니다.",
+          "action": "오픈 전 사내 포털 및 관련 메뉴의 연결 링크가 신규 페이지로 사전 대체되오니, 개인적으로 저장해 두신 즐겨찾기(북마크)도 신규 주소로 미리 변경해 주시기 바랍니다.",
+          "owner": "경영지원본부 전산팀",
+          "due": "~12/24 링크 대체 / 오픈 시 즉시 종료",
+          "status": "open"
+        }
+      ]
+    }
+  ]
+}</script>
+
+  <script>
+    (function () {
+      /* 10종 아키타입 메타데이터 (장표 도감 및 와이어프레임 렌더링용) */
+      const LAYOUT_CATALOG = [
+        {
+          key: 'executive',
+          name: '종합 요약',
+          desc: '핵심 리드 문단 + 인용구 + KPI 지표 카드 + 주요 포인트 그리드',
+          useFor: '보고서 첫 장, 경영진 핵심 요약',
+          wf: '<div class="wf-row"><div class="wf-block accent"></div><div class="wf-block accent"></div><div class="wf-block accent"></div></div><div class="wf-row"><div class="wf-block tall"></div><div class="wf-block tall"></div></div>'
+        },
+        {
+          key: 'comparison',
+          name: '전후 대비 (As-Is / To-Be)',
+          desc: '기존 시스템 한계와 도입 후 개선 효과를 좌우 2단으로 명확히 대조',
+          useFor: '추진 배경, 개선 전/후 비교',
+          wf: '<div class="wf-row"><div class="wf-block tall" style="height:54px;"></div><div class="wf-block accent tall" style="height:54px;"></div></div>'
+        },
+        {
+          key: 'milestones',
+          name: '실적·과제 카드',
+          desc: '완료/진행중 필터링이 가능한 상세 실적 카드와 세부 포인트, 이월 콜아웃',
+          useFor: '월간 개발 실적, 과제별 추진 현황',
+          wf: '<div class="wf-row"><div class="wf-block accent" style="flex:0.3;"></div><div class="wf-block" style="flex:0.7;"></div></div><div class="wf-row"><div class="wf-block tall"></div></div>'
+        },
+        {
+          key: 'architecture',
+          name: '프로세스·구조 흐름',
+          desc: 'STEP 01~N 단계별 흐름 카드와 하단 기술 스펙 요약표',
+          useFor: 'SSO 인증 흐름, 업무 절차, 시스템 구조',
+          wf: '<div class="wf-row"><div class="wf-block accent"></div><div class="wf-block accent"></div><div class="wf-block accent"></div><div class="wf-block accent"></div></div><div class="wf-row"><div class="wf-block tall"></div></div>'
+        },
+        {
+          key: 'visual-stage',
+          name: '단일 화면 집중 발표',
+          desc: '좌측 대형 화면 + 탭 전환 + 우측 설명 인스펙터 + 풀스크린 확대',
+          useFor: 'UI 스크린샷 시연, 주요 화면 설명',
+          wf: '<div class="wf-row"><div class="wf-block accent" style="flex:1.5; height:54px;"></div><div class="wf-block" style="flex:1; height:54px;"></div></div>'
+        },
+        {
+          key: 'roadmap',
+          name: '단계별 추진 계획',
+          desc: 'PHASE별 실행 과제 카드와 하단 운영 전환 안내 배너',
+          useFor: '향후 계획, 이월 과제, 배포 체크리스트',
+          wf: '<div class="wf-row"><div class="wf-block tall" style="height:44px;"></div><div class="wf-block tall" style="height:44px;"></div><div class="wf-block accent tall" style="height:44px;"></div></div>'
+        },
+        {
+          key: 'data-table',
+          name: '데이터·현황 비교표',
+          desc: '숫자 칼정렬 표 + 핵심 열 강조 + 셀 내 미니 프로그레스 바',
+          useFor: '예산 집행, 월별 SR 통계, 솔루션 비교',
+          wf: '<div class="wf-row"><div class="wf-block accent"></div></div><div class="wf-row"><div class="wf-block"></div><div class="wf-block"></div><div class="wf-block accent"></div></div><div class="wf-row"><div class="wf-block"></div><div class="wf-block"></div><div class="wf-block"></div></div>'
+        },
+        {
+          key: 'timeline',
+          name: '일정·간트 타임라인',
+          desc: '월/주차 가로 시간축 + 막대형 간트 바 + 현재 시점(Today) 마커',
+          useFor: '프로젝트 마스터플랜, 분기별 일정',
+          wf: '<div class="wf-row"><div class="wf-block" style="flex:0.35;"></div><div class="wf-block accent" style="flex:0.4;"></div><div style="flex:0.25;"></div></div><div class="wf-row"><div class="wf-block" style="flex:0.35;"></div><div style="flex:0.2;"></div><div class="wf-block accent" style="flex:0.45;"></div></div>'
+        },
+        {
+          key: 'issue-matrix',
+          name: '이슈·리스크 및 의사결정',
+          desc: '심각도 배지(상/중/하) + [원인·현황 → 대응방안] 2단 구조 + 담당/기한',
+          useFor: '장애 RCA 분석, 리스크 대응, 결재 요청',
+          wf: '<div class="wf-row"><div class="wf-block accent" style="flex:0.2;"></div><div class="wf-block" style="flex:0.8;"></div></div><div class="wf-row"><div class="wf-block tall"></div><div class="wf-block tall"></div></div>'
+        },
+        {
+          key: 'gallery-grid',
+          name: '다중 화면 비교 그리드',
+          desc: '2~3열 이미지 카드 나란히 비교 + 핵심 캡션 + 개별 라이트박스 확대',
+          useFor: '구/신 화면 나란히 비교, 라이트/다크 비교',
+          wf: '<div class="wf-row"><div class="wf-block accent" style="height:36px;"></div><div class="wf-block accent" style="height:36px;"></div></div><div class="wf-row"><div class="wf-block"></div><div class="wf-block"></div></div>'
+        }
+      ];
+
+      /* 셸 단독 오픈 시 안전 폴백 데이터 */
+      const FALLBACK_DATA = {
+        meta: {
+          kicker: "REPORT SHELL TEMPLATE · 10 ARCHETYPES",
+          shortTitle: "리포트 셸 미리보기",
+          title: "동적 발표형 리포트 셸 (report_shell.html)",
+          subtitle: "build_report.py를 통해 *_data.json을 주입하면 완성된 보고서로 렌더링됩니다.",
+          info: [
+            { label: "작성 부서", value: "경영지원본부 전산팀" },
+            { label: "작성일자", value: "v2.2 (혼합 표지 · 글꼴 조정)" }
+          ],
+          footerLeft: "Dynamic Presentation Report Engine",
+          footerRight: "Templates/report_shell.html"
+        },
+        sections: [
+          {
+            id: "sec-demo",
+            layout: "executive",
+            eyebrow: "SHELL READY",
+            title: "템플릿 엔진 준비 완료",
+            subtitle: "스크롤 모드와 슬라이드 발표 모드를 전환하여 혼합 표지 동작을 확인해 보세요.",
+            lead: "좌측 하단 <strong>설정 · 작성 도구</strong>를 열어 <strong>장표 도감 (10)</strong>과 <strong>글꼴 크기</strong> 설정을 바로 테스트해 보실 수 있습니다.",
+            highlights: [
+              { title: "혼합 방식 표지", body: "스크롤 모드에서는 핵심 요약 3종, 슬라이드 모드에서는 클릭 가능한 발표 목차로 자동 전환됩니다." },
+              { title: "1단계: /report-new", body: "주제와 자료를 바탕으로 <code>*_content.md</code> 초안을 생성합니다." },
+              { title: "2단계: /report-build", body: "AI가 JSON을 생성하고 <code>uv run Templates/build_report.py</code>가 검증 및 HTML 빌드를 수행합니다." }
+            ]
+          }
+        ]
+      };
+
+      let REPORT_DATA = FALLBACK_DATA;
+      try {
+        const raw = document.getElementById('report-data').textContent.trim();
+        if (raw && !raw.startsWith('{{')) {
+          REPORT_DATA = JSON.parse(raw);
+        }
+      } catch (err) {
+        console.warn('REPORT_DATA 파싱 폴백:', err);
+      }
+
+      const ALL_SLIDES = [
+        { id: 'sec-cover', layout: 'cover', title: '표지 · 보고서 개요', data: REPORT_DATA.meta },
+        ...(REPORT_DATA.sections || []).map((sec) => ({ id: sec.id, layout: sec.layout, title: sec.title, data: sec }))
+      ];
+
+      const state = {
+        mode: 'scroll',
+        theme: 'editorial',
+        menuCollapsed: false,
+        focusMode: false,
+        blueprintMode: false,
+        activeIndex: 0,
+        milestoneFilter: 'all',
+        visualActiveIdx: {},
+        lightboxItems: [],
+        lightboxIdx: 0
+      };
+
+      const stageContainer = document.getElementById('stageContainer');
+      const tocNav = document.getElementById('tocNav');
+      const deckCounter = document.getElementById('deckCounter');
+      const deckCurrentName = document.getElementById('deckCurrentName');
+      const deckProgressFill = document.getElementById('deckProgressFill');
+      const btnPrevSlide = document.getElementById('btnPrevSlide');
+      const btnNextSlide = document.getElementById('btnNextSlide');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      function stripHtml(str) {
+        return String(str || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      }
+
+      /* ========================================================================
+         7단계 타이포그래피 실시간 조정 및 Antigravity 명령어 복사 엔진
+         ======================================================================== */
+      const TYPO_TOKENS = [
+        { key: '--text-3xl', label: '표지 메인 제목', desc: '표지 최상단 보고서 타이틀', def: 38, min: 26, max: 56 },
+        { key: '--text-2xl', label: '섹션 대제목 · KPI', desc: '각 장표 제목, 핵심 지표 숫자', def: 28, min: 20, max: 42 },
+        { key: '--text-xl',  label: '인용구 · 화면 제목', desc: '강조 인용구, 표지 부제, 화면 제목', def: 19, min: 15, max: 28 },
+        { key: '--text-lg',  label: '카드 제목 · 섹션 부제', desc: '카드/패널 소제목, 리드 문단', def: 17, min: 14, max: 24 },
+        { key: '--text-base', label: '본문 · 리스트 · 표', desc: '카드 본문, 목록, 표 셀, 콜아웃', def: 15, min: 12, max: 22 },
+        { key: '--text-sm',  label: '목차 · 버튼 · 표 헤더', desc: '좌측 목차, 필터/컨트롤 버튼', def: 13, min: 11, max: 18 },
+        { key: '--text-xs',  label: '라벨 · 배지 · 주석', desc: '영문 키커, 상태 배지, 비고/메타', def: 12, min: 10, max: 16 }
+      ];
+
+      const DOC_STORAGE_KEY = 'report_typo_doc_' + (REPORT_DATA.meta.shortTitle || REPORT_DATA.meta.title || 'default');
+      const DEFAULT_STORAGE_KEY = 'report_typo_template_default';
+      const typoState = {};
+
+      function parsePxVal(val, fallback) {
+        if (typeof val === 'number' && !Number.isNaN(val)) return val;
+        if (typeof val === 'string') {
+          const m = val.match(/^(\d+(?:\.\d+)?)px$/i);
+          if (m) return Math.round(parseFloat(m[1]));
+        }
+        return fallback;
+      }
+
+      function initTypography() {
+        const rootStyle = getComputedStyle(document.documentElement);
+        let savedDefault = null;
+        let savedDoc = null;
+        try {
+          savedDefault = JSON.parse(localStorage.getItem(DEFAULT_STORAGE_KEY) || 'null');
+          savedDoc = JSON.parse(localStorage.getItem(DOC_STORAGE_KEY) || 'null');
+        } catch (_) {}
+
+        const metaTypo = (REPORT_DATA.meta && REPORT_DATA.meta.typography) || null;
+        const activeSource = savedDoc || metaTypo || savedDefault || null;
+
+        TYPO_TOKENS.forEach((t) => {
+          const computedPx = Math.round(parseFloat(rootStyle.getPropertyValue(t.key)) || t.def);
+          const initVal = activeSource && activeSource[t.key] ? parsePxVal(activeSource[t.key], computedPx) : t.def;
+          typoState[t.key] = initVal;
+          if (activeSource && activeSource[t.key]) {
+            document.documentElement.style.setProperty(t.key, initVal + 'px');
+          }
+        });
+      }
+
+      function applyTypoToken(key, pxVal) {
+        const token = TYPO_TOKENS.find((t) => t.key === key);
+        if (!token) return;
+        const clamped = Math.max(token.min, Math.min(token.max, Math.round(pxVal)));
+        typoState[key] = clamped;
+        document.documentElement.style.setProperty(key, clamped + 'px');
+      }
+
+      function renderTypoPanel() {
+        const body = document.getElementById('typoPanelBody');
+        body.innerHTML = TYPO_TOKENS.map((t) => `
+          <div class="typo-row">
+            <div class="typo-row-top">
+              <div>
+                <div class="typo-row-label">${t.label}</div>
+                <div class="typo-row-desc">${t.desc}</div>
+              </div>
+              <span class="typo-px-val" data-typo-val="${t.key}">${typoState[t.key]}px</span>
+            </div>
+            <div class="typo-row-ctrl">
+              <button class="typo-step-btn" data-typo-step="${t.key}" data-delta="-1" aria-label="${t.label} 작게">-</button>
+              <input class="typo-slider" type="range" min="${t.min}" max="${t.max}" step="1" value="${typoState[t.key]}" data-typo-range="${t.key}" aria-label="${t.label} 크기" />
+              <button class="typo-step-btn" data-typo-step="${t.key}" data-delta="1" aria-label="${t.label} 크게">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        body.querySelectorAll('[data-typo-range]').forEach((input) => {
+          input.addEventListener('input', () => {
+            const key = input.getAttribute('data-typo-range');
+            applyTypoToken(key, Number(input.value));
+            const label = body.querySelector(`[data-typo-val="${key}"]`);
+            if (label) label.textContent = typoState[key] + 'px';
+          });
+        });
+
+        body.querySelectorAll('[data-typo-step]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-typo-step');
+            const delta = Number(btn.getAttribute('data-delta'));
+            applyTypoToken(key, typoState[key] + delta);
+            const slider = body.querySelector(`[data-typo-range="${key}"]`);
+            const label = body.querySelector(`[data-typo-val="${key}"]`);
+            if (slider) slider.value = String(typoState[key]);
+            if (label) label.textContent = typoState[key] + 'px';
+          });
+        });
+      }
+
+      function getTypoPayloadMap() {
+        const out = {};
+        TYPO_TOKENS.forEach((t) => { out[t.key] = typoState[t.key] + 'px'; });
+        return out;
+      }
+
+      function toggleTypoPanel(forceOpen) {
+        const panel = document.getElementById('typoPanel');
+        const next = typeof forceOpen === 'boolean' ? forceOpen : !panel.classList.contains('open');
+        panel.classList.toggle('open', next);
+        const btn = document.getElementById('btnTypoPanel');
+        if (btn) btn.classList.toggle('active', next);
+        if (next) renderTypoPanel();
+      }
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function getLayoutName(key) { return (LAYOUT_CATALOG.find((c) => c.key === key) || {}).name || key; }
+
+      function createSvgPlaceholder(label, src) {
+        const cleanLabel = stripHtml(label || '첨부 이미지 예정');
+        return `
+          <svg viewBox="0 0 800 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="500" fill="#f1f5f9"/>
+            <rect x="40" y="40" width="720" height="420" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6"/>
+            <text x="400" y="225" text-anchor="middle" fill="#0f4c5c" font-family="Pretendard, sans-serif" font-size="20" font-weight="800">${cleanLabel}</text>
+            <text x="400" y="262" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="13">${src || 'images/sample.png'}</text>
+            <text x="400" y="294" text-anchor="middle" fill="#94a3b8" font-family="Pretendard, sans-serif" font-size="12.5">해당 경로에 이미지 파일을 배치하면 자동으로 표시됩니다.</text>
+          </svg>`;
+      }
+
+      /* ========================================================================
+         장표 아키타입별 렌더러 (혼합 표지 + 10종)
+         ======================================================================== */
+      function renderBlueprintBar(slide, idx) {
+        if (slide.layout === 'cover') return '';
+        return `
+          <div class="blueprint-banner">
+            <span>SLIDE ${pad2(idx)} · layout: <strong>"${slide.layout}"</strong> (${getLayoutName(slide.layout)}) · id: "${slide.id}"</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="deck-btn" style="padding:4px 10px; font-size:11.5px;" data-open-typo-panel="true">글꼴 크기 조정</button>
+              <button class="deck-btn" style="padding:4px 10px; font-size:11.5px;" data-open-catalog-for="${idx}">다른 장표로 변경</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSectionHeader(sec) {
+        return `
+          <header class="section-header">
+            ${sec.eyebrow ? `<div class="section-eyebrow">${sec.eyebrow}</div>` : ''}
+            <h2 class="section-title">${sec.title}</h2>
+            ${sec.subtitle ? `<p class="section-subtitle">${sec.subtitle}</p>` : ''}
+          </header>
+        `;
+      }
+
+      /* [0] Cover — 스크롤(핵심 키워드 3종) / 슬라이드(클릭형 발표 목차) 자동 분기 */
+      function getCoverAuthorItems(meta) {
+        const info = Array.isArray(meta.info) ? meta.info : [];
+        const matched = info.filter((item) => /부서|작성자|작성일|일자|날짜|팀/.test(String(item.label || '')));
+        return (matched.length ? matched : info).slice(0, 2);
+      }
+
+      function getCoverHighlightItems(meta) {
+        if (Array.isArray(meta.keywords) && meta.keywords.length) {
+          return meta.keywords.slice(0, 3).map((kw) => (
+            typeof kw === 'string'
+              ? { title: kw, desc: '' }
+              : { title: kw.title || kw.label || '', desc: stripHtml(kw.desc || kw.body || '') }
+          ));
+        }
+        const firstSec = (REPORT_DATA.sections || [])[0];
+        if (firstSec && Array.isArray(firstSec.highlights) && firstSec.highlights.length) {
+          return firstSec.highlights.slice(0, 3).map((h) => ({
+            title: h.title || '',
+            desc: stripHtml(h.body || '')
+          }));
+        }
+        if (firstSec && Array.isArray(firstSec.kpis) && firstSec.kpis.length) {
+          return firstSec.kpis.slice(0, 3).map((k) => ({
+            title: `${k.label}: ${k.value}`,
+            desc: stripHtml(k.desc || '')
+          }));
+        }
+        return ALL_SLIDES.slice(1, 4).map((s) => ({
+          title: s.title || '',
+          desc: stripHtml((s.data && s.data.subtitle) || '')
+        }));
+      }
+
+      function formatCoverTitle(rawTitle) {
+        const text = String(rawTitle || '').trim();
+        const splitMatch = text.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+        if (splitMatch && text.length > 26) {
+          return `${splitMatch[1]}<span class="cover-title-subline">${splitMatch[2]}</span>`;
+        }
+        return text;
+      }
+
+      function renderCover(meta) {
+        const authorItems = getCoverAuthorItems(meta);
+        const highlights = getCoverHighlightItems(meta);
+        const agendaSlides = ALL_SLIDES.slice(1);
+
+        return `
+          <div class="cover-stage">
+            <div class="cover-main">
+              <div class="cover-hero-block">
+                ${meta.kicker ? `<div class="cover-kicker">${meta.kicker}</div>` : ''}
+                <h1 class="cover-title">${formatCoverTitle(meta.title)}</h1>
+                ${meta.subtitle ? `<p class="cover-subtitle">${meta.subtitle}</p>` : ''}
+              </div>
+              <div class="cover-main-footer">
+                ${highlights.length ? `
+                  <div class="cover-deck-highlights" aria-label="핵심 키워드">
+                    <div class="cover-deck-hl-label">KEY HIGHLIGHTS</div>
+                    <div class="cover-deck-hl-list">
+                      ${highlights.map((hl, i) => `
+                        <div class="cover-deck-hl-item">
+                          <span class="cover-deck-hl-num">${pad2(i + 1)}</span>
+                          <span class="cover-deck-hl-title">${hl.title}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+                ${authorItems.length ? `
+                  <div class="cover-author-row">
+                    ${authorItems.map((item) => `
+                      <div class="cover-author-item">
+                        <span class="cover-author-key">${item.label}</span>
+                        <span class="cover-author-val">${item.value}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <aside class="cover-side" aria-label="핵심 요약 및 발표 목차">
+              <div class="cover-panel-highlights">
+                <div class="cover-side-head">
+                  <span class="cover-side-kicker">KEY HIGHLIGHTS</span>
+                  <span class="cover-side-count">${pad2(highlights.length)}</span>
+                </div>
+                ${highlights.map((hl, i) => `
+                  <div class="cover-hl-card">
+                    <div class="cover-hl-top">
+                      <span class="cover-hl-num">${pad2(i + 1)}</span>
+                      <span class="cover-hl-title">${hl.title}</span>
+                    </div>
+                    ${hl.desc ? `<p class="cover-hl-desc">${hl.desc}</p>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="cover-panel-agenda">
+                <div class="cover-side-head">
+                  <span class="cover-side-kicker">PRESENTATION AGENDA</span>
+                  <span class="cover-side-count">${agendaSlides.length} SECTIONS</span>
+                </div>
+                ${agendaSlides.map((sl, i) => `
+                  <button class="cover-agenda-item" data-goto-idx="${i + 1}" title="${sl.title} 장표로 이동">
+                    <span class="cover-agenda-num">${pad2(i + 1)}</span>
+                    <span class="cover-agenda-text">
+                      <span class="cover-agenda-title">${sl.title}</span>
+                      ${sl.data && sl.data.subtitle ? `<span class="cover-agenda-sub">${stripHtml(sl.data.subtitle)}</span>` : ''}
+                    </span>
+                  </button>
+                `).join('')}
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      // 1. executive
+      function renderExecutive(sec) {
+        return `
+          ${renderSectionHeader(sec)}
+          ${sec.lead ? `<p class="exec-lead">${sec.lead}</p>` : ''}
+          ${sec.quote ? `<blockquote class="exec-quote">${sec.quote}</blockquote>` : ''}
+          ${sec.kpis && sec.kpis.length ? `
+            <div class="kpi-strip">
+              ${sec.kpis.map((k) => `
+                <div class="kpi-card">
+                  <span class="kpi-label">${k.label}</span>
+                  <span class="kpi-value tabular">${k.value}</span>
+                  <span class="kpi-desc">${k.desc || ''}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${sec.highlights && sec.highlights.length ? `
+            <div class="auto-grid">
+              ${sec.highlights.map((h, i) => `
+                <article class="feature-card">
+                  <span class="feature-index">POINT ${pad2(i + 1)}</span>
+                  <h3 class="feature-title">${h.title}</h3>
+                  <p class="feature-body">${h.body}</p>
+                </article>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // 2. comparison
+      function renderComparison(sec) {
+        const b = sec.before || { tag: 'AS-IS', title: '', points: [] };
+        const a = sec.after || { tag: 'TO-BE', title: '', points: [] };
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="compare-grid">
+            <article class="compare-panel">
+              <div class="compare-head">
+                <div class="compare-tag">${b.tag || 'AS-IS'}</div>
+                <h3 class="compare-heading">${b.title}</h3>
+              </div>
+              <div class="compare-body">
+                ${b.summary ? `<p class="compare-summary">${b.summary}</p>` : ''}
+                <ul class="clean-list">${(b.points || []).map((p) => `<li>${p}</li>`).join('')}</ul>
+              </div>
+            </article>
+            <article class="compare-panel is-after">
+              <div class="compare-head">
+                <div class="compare-tag">${a.tag || 'TO-BE'}</div>
+                <h3 class="compare-heading">${a.title}</h3>
+              </div>
+              <div class="compare-body">
+                ${a.summary ? `<p class="compare-summary">${a.summary}</p>` : ''}
+                <ul class="clean-list">${(a.points || []).map((p) => `<li>${p}</li>`).join('')}</ul>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      // 3. milestones
+      function renderMilestones(sec) {
+        const items = sec.items || [];
+        const doneCount = items.filter((i) => i.status === 'done').length;
+        const wipCount = items.filter((i) => i.status !== 'done').length;
+        const filtered = items.filter((item) => {
+          if (state.milestoneFilter === 'done') return item.status === 'done';
+          if (state.milestoneFilter === 'wip') return item.status !== 'done';
+          return true;
+        });
+
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="milestone-toolbar">
+            <div class="filter-pills">
+              <button class="filter-pill ${state.milestoneFilter === 'all' ? 'active' : ''}" data-ms-filter="all">전체 (${items.length})</button>
+              <button class="filter-pill ${state.milestoneFilter === 'done' ? 'active' : ''}" data-ms-filter="done">완료 (${doneCount})</button>
+              <button class="filter-pill ${state.milestoneFilter === 'wip' ? 'active' : ''}" data-ms-filter="wip">진행·대기 (${wipCount})</button>
+            </div>
+          </div>
+          <div class="milestone-stack">
+            ${filtered.map((item) => {
+              const origIdx = items.indexOf(item) + 1;
+              const pillCls = item.status === 'done' ? 'status-done' : (item.status === 'hold' ? 'status-neutral' : 'status-wip');
+              return `
+                <article class="milestone-card">
+                  <div class="milestone-top">
+                    <div class="milestone-title-group">
+                      <span class="milestone-num">${pad2(origIdx)}</span>
+                      <h3 class="milestone-title">${item.title}</h3>
+                    </div>
+                    <span class="status-pill ${pillCls}">${item.statusText || item.status}</span>
+                  </div>
+                  ${item.note ? `<div class="milestone-note">비고: ${item.note}</div>` : ''}
+                  ${item.summary ? `<p class="milestone-summary">${item.summary}</p>` : ''}
+                  ${item.points && item.points.length ? `
+                    <div class="subpoint-grid">
+                      ${item.points.map((pt) => `<div class="subpoint-box"><strong>${pt.head}</strong>${pt.body}</div>`).join('')}
+                    </div>
+                  ` : ''}
+                  ${item.warning ? `<div class="callout-warn">${item.warning}</div>` : ''}
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // 4. architecture
+      function renderArchitecture(sec) {
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="flow-track">
+            ${(sec.steps || []).map((st) => `
+              <article class="flow-step">
+                <span class="flow-badge">${st.step}</span>
+                <h3 class="flow-step-title">${st.title}</h3>
+                <p class="flow-step-desc">${st.desc}</p>
+              </article>
+            `).join('')}
+          </div>
+          ${sec.specs && sec.specs.length ? `
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <tbody>
+                  ${sec.specs.map((sp) => `<tr><th>${sp.key}</th><td>${sp.value}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // 5. visual-stage
+      function renderVisualStage(sec) {
+        const slides = sec.slides || [];
+        if (!slides.length) return renderSectionHeader(sec);
+        const activeIdx = state.visualActiveIdx[sec.id] || 0;
+        const current = slides[activeIdx] || slides[0];
+
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="visual-stage-grid">
+            <div class="visual-frame">
+              <div class="visual-canvas-wrap" data-lb-sec="${sec.id}" data-lb-idx="${activeIdx}" title="클릭하여 전체화면 확대">
+                <img src="${current.src}" alt="${stripHtml(current.title)}" data-fallback-label="${stripHtml(current.title)}" />
+              </div>
+              <div class="visual-frame-bar">
+                <div class="visual-thumbs" role="tablist">
+                  ${slides.map((sl, i) => `
+                    <button class="visual-thumb-btn ${i === activeIdx ? 'active' : ''}" data-visual-sec="${sec.id}" data-visual-idx="${i}">
+                      ${pad2(i + 1)}. ${String(sl.tabLabel || sl.title || '').replace(/^\d+\.\s*/, '')}
+                    </button>
+                  `).join('')}
+                </div>
+                <button class="visual-zoom-btn" data-lb-sec="${sec.id}" data-lb-idx="${activeIdx}">클릭하여 확대 발표</button>
+              </div>
+            </div>
+            <aside class="visual-inspector">
+              <div>
+                <div class="visual-caption-code">${current.code || ''}</div>
+                <h3 class="visual-caption-title">${current.title}</h3>
+              </div>
+              <p class="visual-caption-desc">${current.description || ''}</p>
+              ${current.callouts && current.callouts.length ? `<ul class="clean-list">${current.callouts.map((c) => `<li>${c}</li>`).join('')}</ul>` : ''}
+              <div class="visual-actions">
+                <button class="deck-btn primary" data-lb-sec="${sec.id}" data-lb-idx="${activeIdx}">전체화면 이미지 확대</button>
+                <span class="mono" style="font-size:11.5px;">${current.src}</span>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      // 6. roadmap
+      function renderRoadmap(sec) {
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="roadmap-grid">
+            ${(sec.phases || []).map((ph) => `
+              <article class="roadmap-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="roadmap-phase">${ph.phase}</span>
+                  <span class="status-pill ${ph.status === 'done' ? 'status-done' : 'status-wip'}">${ph.statusText || ph.status}</span>
+                </div>
+                <h3 class="feature-title">${ph.title}</h3>
+                <ul class="clean-list">${(ph.items || []).map((it) => `<li>${it}</li>`).join('')}</ul>
+              </article>
+            `).join('')}
+          </div>
+          ${sec.closingNote ? `<div class="callout-warn" style="margin-top:20px;">${/^\s*<strong>/i.test(sec.closingNote) ? sec.closingNote : `<strong>안내:</strong> ${sec.closingNote}`}</div>` : ''}
+        `;
+      }
+
+      // 7. data-table
+      function renderDataTable(sec) {
+        const cols = sec.columns || [];
+        const rows = sec.rows || [];
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  ${cols.map((c) => `<th class="${c.align === 'right' ? 'col-right' : (c.align === 'center' ? 'col-center' : '')}">${c.label}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r) => `
+                  <tr>
+                    ${cols.map((c) => {
+                      const val = r[c.key] ?? '';
+                      const cls = [
+                        c.align === 'right' ? 'col-right' : (c.align === 'center' ? 'col-center' : ''),
+                        c.isMono ? 'col-mono' : '',
+                        c.isHighlight ? 'col-highlight' : ''
+                      ].filter(Boolean).join(' ');
+
+                      if (c.isBar) {
+                        const pct = Math.max(0, Math.min(100, parseFloat(String(val).replace(/[^0-9.]/g, '')) || 0));
+                        return `<td class="${cls}"><div class="mini-bar-wrap"><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;"></div></div><span class="col-mono" style="font-size:12.5px; font-weight:700;">${val}</span></div></td>`;
+                      }
+                      return `<td class="${cls}">${val}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${sec.summaryNote ? `<div class="callout-warn" style="margin-top:16px;">${sec.summaryNote}</div>` : ''}
+        `;
+      }
+
+      // 8. timeline
+      function renderTimeline(sec) {
+        const periods = sec.periods || [];
+        const tracks = sec.tracks || [];
+        const colCount = Math.max(1, periods.length);
+        const todayPct = typeof sec.todayIndex === 'number' ? ((sec.todayIndex / colCount) * 100) : null;
+
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="timeline-board">
+            <div class="timeline-grid">
+              <div class="timeline-header" style="grid-template-columns: 220px repeat(${colCount}, 1fr);">
+                <div>과제 / 마일스톤</div>
+                ${periods.map((p) => `<div style="text-align:center;">${p}</div>`).join('')}
+              </div>
+              ${tracks.map((tr) => {
+                const startCol = Math.max(1, Math.min(colCount, Math.floor(tr.start) + 1));
+                const spanCols = Math.max(1, Math.min(colCount - startCol + 1, Math.ceil(tr.span || 1)));
+                const barCls = tr.status === 'done' ? 'done' : (tr.status === 'planned' ? 'planned' : 'wip');
+                return `
+                  <div class="timeline-row" style="grid-template-columns: 220px 1fr;">
+                    <div class="timeline-label-cell">
+                      <div class="timeline-task-name">${tr.label}</div>
+                      ${tr.owner ? `<div class="timeline-task-owner">${tr.owner}</div>` : ''}
+                    </div>
+                    <div class="timeline-track-area" style="--cols:${colCount}; grid-template-columns: repeat(${colCount}, 1fr);">
+                      ${todayPct !== null ? `<div class="timeline-today-line" style="left:${todayPct}%;" title="현재 시점"></div>` : ''}
+                      <div class="timeline-bar ${barCls}" style="grid-column: ${startCol} / span ${spanCols};" title="${tr.note || tr.label}">
+                        <span>${tr.statusText || tr.label}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 9. issue-matrix
+      function renderIssueMatrix(sec) {
+        const items = sec.items || [];
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="issue-list">
+            ${items.map((it) => {
+              const sevCls = it.severity === 'high' ? 'status-danger' : (it.severity === 'low' ? 'status-neutral' : 'status-wip');
+              const statCls = it.status === 'resolved' ? 'status-done' : 'status-wip';
+              return `
+                <article class="issue-card">
+                  <div class="issue-head">
+                    <div class="issue-title-row">
+                      <span class="status-pill ${sevCls}">${it.severityText || it.severity}</span>
+                      <h3 class="issue-title">${it.title}</h3>
+                    </div>
+                    <div class="issue-meta">
+                      ${it.owner ? `<span>담당: <strong>${it.owner}</strong></span>` : ''}
+                      ${it.due ? `<span>기한: <strong>${it.due}</strong></span>` : ''}
+                      ${it.status ? `<span class="status-pill ${statCls}">${it.status === 'resolved' ? '해결' : '조치중'}</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="issue-cols">
+                    <div class="issue-box">
+                      <div class="issue-box-label">현황 및 원인</div>
+                      <div>${it.cause}</div>
+                    </div>
+                    <div class="issue-box">
+                      <div class="issue-box-label">대응 방안 / 요청 사항</div>
+                      <div>${it.action}</div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // 10. gallery-grid
+      function renderGalleryGrid(sec) {
+        const items = sec.items || [];
+        const colsCls = sec.columns === 3 ? 'cols-3' : 'cols-2';
+        return `
+          ${renderSectionHeader(sec)}
+          <div class="gallery-grid ${colsCls}">
+            ${items.map((it, i) => `
+              <article class="gallery-card">
+                <div class="gallery-media" data-lb-sec="${sec.id}" data-lb-idx="${i}" title="클릭하여 크게 보기">
+                  <img src="${it.src}" alt="${stripHtml(it.title)}" data-fallback-label="${stripHtml(it.title)}" />
+                  <span class="visual-zoom-hint">확대</span>
+                </div>
+                <div class="gallery-body">
+                  ${it.tag || it.code ? `<div class="gallery-tag">${it.tag || it.code}</div>` : ''}
+                  <h3 class="gallery-title">${it.title}</h3>
+                  ${it.caption ? `<p class="gallery-caption">${it.caption}</p>` : ''}
+                  ${it.points && it.points.length ? `<ul class="clean-list">${it.points.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderSlideBody(slide) {
+        switch (slide.layout) {
+          case 'cover': return renderCover(slide.data);
+          case 'executive': return renderExecutive(slide.data);
+          case 'comparison': return renderComparison(slide.data);
+          case 'milestones': return renderMilestones(slide.data);
+          case 'architecture': return renderArchitecture(slide.data);
+          case 'visual-stage': return renderVisualStage(slide.data);
+          case 'roadmap': return renderRoadmap(slide.data);
+          case 'data-table': return renderDataTable(slide.data);
+          case 'timeline': return renderTimeline(slide.data);
+          case 'issue-matrix': return renderIssueMatrix(slide.data);
+          case 'gallery-grid': return renderGalleryGrid(slide.data);
+          default: return renderExecutive(slide.data);
+        }
+      }
+
+      /* ========================================================================
+         렌더링 및 인터랙션 바인딩
+         ======================================================================== */
+      function renderSidebarMeta() {
+        document.getElementById('sideKicker').textContent = REPORT_DATA.meta.kicker || '';
+        document.getElementById('sideTitle').textContent = REPORT_DATA.meta.shortTitle || REPORT_DATA.meta.title || '';
+        document.getElementById('mobileTitle').textContent = REPORT_DATA.meta.shortTitle || '';
+
+        const tocItemsHtml = ALL_SLIDES.map((sl, idx) => `
+          <button class="toc-item ${idx === state.activeIndex ? 'active' : ''}" data-goto-idx="${idx}" title="${sl.title}">
+            <span class="toc-num">${pad2(idx)}</span>
+            <span class="toc-text-wrap">
+              <span class="toc-label">${sl.title}</span>
+              <span class="toc-layout-tag">${sl.layout}</span>
+            </span>
+          </button>
+        `).join('');
+
+        tocNav.innerHTML = `<div class="nav-section-label">목차 · ${ALL_SLIDES.length}개 장표</div>${tocItemsHtml}`;
+      }
+
+      function renderStage() {
+        stageContainer.innerHTML = `
+          ${ALL_SLIDES.map((slide, idx) => `
+            <section class="report-slide ${idx === state.activeIndex ? 'is-active' : ''}" id="${slide.id}" data-slide-index="${idx}">
+              ${renderBlueprintBar(slide, idx)}
+              ${renderSlideBody(slide)}
+            </section>
+          `).join('')}
+          <footer class="doc-footer">
+            <span>${REPORT_DATA.meta.footerLeft || ''}</span>
+            <span>${REPORT_DATA.meta.footerRight || ''}</span>
+          </footer>
+        `;
+
+        stageContainer.querySelectorAll('img[data-fallback-label]').forEach((img) => {
+          img.addEventListener('error', () => {
+            const label = img.getAttribute('data-fallback-label');
+            const src = img.getAttribute('src');
+            const wrapper = img.parentElement;
+            if (!wrapper) return;
+            const hint = wrapper.querySelector('.visual-zoom-hint');
+            wrapper.innerHTML = createSvgPlaceholder(label, src);
+            if (hint) wrapper.appendChild(hint);
+          }, { once: true });
+        });
+
+        bindDynamicEvents();
+        updateDeckChrome();
+        setupScrollObserver();
+      }
+
+      function setActiveSlide(idx, shouldScroll = false) {
+        const clamped = Math.max(0, Math.min(ALL_SLIDES.length - 1, idx));
+        state.activeIndex = clamped;
+        tocNav.querySelectorAll('.toc-item').forEach((btn, i) => btn.classList.toggle('active', i === clamped));
+        const sections = stageContainer.querySelectorAll('.report-slide');
+        sections.forEach((sec, i) => sec.classList.toggle('is-active', i === clamped));
+        if (state.mode === 'scroll' && shouldScroll && sections[clamped]) {
+          sections[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (state.mode === 'deck') {
+          stageContainer.scrollTop = 0;
+        }
+        updateDeckChrome();
+      }
+
+      function updateDeckChrome() {
+        const total = ALL_SLIDES.length;
+        const curr = state.activeIndex + 1;
+        deckCounter.textContent = `${pad2(curr)} / ${pad2(total)}`;
+        deckCurrentName.textContent = ALL_SLIDES[state.activeIndex].title;
+        deckProgressFill.style.width = `${(curr / total) * 100}%`;
+        btnPrevSlide.disabled = state.activeIndex === 0;
+        btnNextSlide.disabled = state.activeIndex === total - 1;
+        btnNextSlide.textContent = state.activeIndex === total - 1 ? '마지막 장표' : '다음 장표';
+      }
+
+      function setPresentationMode(mode) {
+        state.mode = mode;
+        const isDeck = mode === 'deck';
+        document.body.classList.toggle('deck-mode', isDeck);
+        document.getElementById('modeScroll').classList.toggle('active', !isDeck);
+        document.getElementById('modeDeck').classList.toggle('active', isDeck);
+        document.getElementById('btnMobileMode').textContent = isDeck ? '스크롤 모드' : '슬라이드 모드';
+        document.getElementById('btnRailMode').textContent = isDeck ? 'SC' : 'SL';
+        setActiveSlide(state.activeIndex, !isDeck);
+        showToast(isDeck ? '슬라이드 발표 모드 (←/→ 이동, ↑/↓ 스크롤)' : '스크롤 리포트 모드로 전환');
+      }
+
+      function toggleMenu() {
+        state.menuCollapsed = !state.menuCollapsed;
+        document.body.classList.toggle('menu-collapsed', state.menuCollapsed);
+        document.getElementById('iconCollapse').style.transform = state.menuCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      function setTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-theme-set') === theme);
+        });
+      }
+
+      /* 전체화면(Fullscreen) 전환 및 버튼 상태 동기화 */
+      function syncFullscreenButtons() {
+        const isFs = Boolean(document.fullscreenElement);
+        const label = isFs ? '전체화면 종료' : '전체화면';
+        const deckBtn = document.getElementById('btnDeckFullscreen');
+        const scrollBtn = document.getElementById('btnScrollFullscreen');
+        if (deckBtn) {
+          deckBtn.textContent = label;
+          deckBtn.classList.toggle('is-active', isFs);
+        }
+        if (scrollBtn) {
+          const span = scrollBtn.querySelector('span');
+          if (span) span.textContent = label;
+          scrollBtn.classList.toggle('is-active', isFs);
+        }
+      }
+
+      async function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            if (!document.documentElement.requestFullscreen) {
+              showToast('이 브라우저에서는 전체화면 API를 지원하지 않습니다.');
+              return;
+            }
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          showToast('전체화면 전환이 차단되었습니다. 브라우저에서 F11 키를 사용해 주세요.');
+        }
+      }
+
+      /* 라이트박스 (visual-stage 및 gallery-grid 공용) */
+      function openLightbox(secId, idx) {
+        const sec = (REPORT_DATA.sections || []).find((s) => s.id === secId);
+        if (!sec) return;
+        const list = sec.slides || sec.items || [];
+        if (!list.length) return;
+        state.lightboxItems = list;
+        state.lightboxIdx = idx;
+        renderLightbox();
+        document.getElementById('lightboxModal').classList.add('open');
+      }
+
+      function renderLightbox() {
+        const item = state.lightboxItems[state.lightboxIdx];
+        if (!item) return;
+        const cleanTitle = stripHtml(item.title);
+        document.getElementById('lightboxTitle').textContent = `${stripHtml(item.code || item.tag || '')} ${cleanTitle}`.trim();
+        document.getElementById('lightboxCaption').innerHTML = item.description || item.caption || '';
+        const body = document.getElementById('lightboxBody');
+        body.innerHTML = `<img src="${item.src}" alt="${cleanTitle}" style="max-width:100%; max-height:68vh; border-radius:8px; object-fit:contain;" />`;
+        body.querySelector('img').addEventListener('error', () => {
+          body.innerHTML = `<div style="width:min(920px,100%); aspect-ratio:16/10;">${createSvgPlaceholder(cleanTitle, item.src)}</div>`;
+        }, { once: true });
+        document.getElementById('btnLightboxPrev').disabled = state.lightboxIdx === 0;
+        document.getElementById('btnLightboxNext').disabled = state.lightboxIdx === state.lightboxItems.length - 1;
+      }
+
+      /* 10종 장표 도감 모달 */
+      function openCatalogModal(targetSlideIdx) {
+        const select = document.getElementById('catalogTargetSelect');
+        const bodySlides = ALL_SLIDES.slice(1);
+        select.innerHTML = bodySlides.map((s, i) => `<option value="${i + 1}">${i + 1}번 섹션 — ${s.title} (현재: ${getLayoutName(s.layout)})</option>`).join('');
+        const chosen = Math.max(1, Math.min(ALL_SLIDES.length - 1, targetSlideIdx || state.activeIndex || 1));
+        select.value = String(chosen);
+        renderCatalogCards(chosen);
+        document.getElementById('catalogModal').classList.add('open');
+      }
+
+      function renderCatalogCards(slideIdx) {
+        const slide = ALL_SLIDES[slideIdx];
+        const grid = document.getElementById('catalogGrid');
+        grid.innerHTML = LAYOUT_CATALOG.map((cat) => {
+          const isCurr = slide && slide.layout === cat.key;
+          return `
+            <article class="catalog-card ${isCurr ? 'is-current' : ''}">
+              <div class="wireframe-box">${cat.wf}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="font-size:15px; color:var(--ink-strong);">${cat.name}</strong>
+                <code style="font-size:11px;">${cat.key}</code>
+              </div>
+              <p style="font-size:13px; color:var(--ink-body); line-height:1.55;">${cat.desc}</p>
+              <div style="font-size:12px; color:var(--ink-muted); margin-top:auto;">추천: ${cat.useFor}</div>
+              <button class="deck-btn ${isCurr ? '' : 'primary'}" style="justify-content:center; width:100%; padding:7px 10px; font-size:12.5px;" data-copy-layout-req="${cat.key}">
+                ${isCurr ? '현재 적용된 장표' : '변경 요청 문구 복사'}
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-copy-layout-req]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-copy-layout-req');
+            const name = getLayoutName(key);
+            const targetIdx = Number(document.getElementById('catalogTargetSelect').value);
+            const targetSlide = ALL_SLIDES[targetIdx];
+            const prompt = `${targetIdx}번 섹션(${targetSlide.title})을 [${name}(${key})] 장표로 바꿔줘.`;
+            copyText(prompt, '채팅창에 붙여넣을 변경 요청 문구가 복사되었습니다.');
+          });
+        });
+      }
+
+      let observer = null;
+      function setupScrollObserver() {
+        if (observer) observer.disconnect();
+        observer = new IntersectionObserver((entries) => {
+          if (state.mode !== 'scroll') return;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.getAttribute('data-slide-index'));
+              if (!Number.isNaN(idx) && idx !== state.activeIndex) {
+                state.activeIndex = idx;
+                tocNav.querySelectorAll('.toc-item').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+                stageContainer.querySelectorAll('.report-slide').forEach((s, i) => s.classList.toggle('is-active', i === idx));
+                updateDeckChrome();
+              }
+            }
+          });
+        }, { rootMargin: '-18% 0px -62% 0px' });
+        stageContainer.querySelectorAll('.report-slide').forEach((s) => observer.observe(s));
+      }
+
+      function bindDynamicEvents() {
+        stageContainer.querySelectorAll('[data-goto-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => setActiveSlide(Number(btn.getAttribute('data-goto-idx')), true));
+        });
+        stageContainer.querySelectorAll('[data-ms-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => { state.milestoneFilter = btn.getAttribute('data-ms-filter'); renderStage(); });
+        });
+        stageContainer.querySelectorAll('[data-visual-sec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.visualActiveIdx[btn.getAttribute('data-visual-sec')] = Number(btn.getAttribute('data-visual-idx'));
+            renderStage();
+          });
+        });
+        stageContainer.querySelectorAll('[data-lb-sec]').forEach((el) => {
+          el.addEventListener('click', () => openLightbox(el.getAttribute('data-lb-sec'), Number(el.getAttribute('data-lb-idx'))));
+        });
+        stageContainer.querySelectorAll('[data-open-catalog-for]').forEach((btn) => {
+          btn.addEventListener('click', () => openCatalogModal(Number(btn.getAttribute('data-open-catalog-for'))));
+        });
+        stageContainer.querySelectorAll('[data-open-typo-panel]').forEach((btn) => {
+          btn.addEventListener('click', () => toggleTypoPanel(true));
+        });
+      }
+
+      /* 고정 컨트롤 이벤트 */
+      tocNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-goto-idx]');
+        if (!btn) return;
+        setActiveSlide(Number(btn.getAttribute('data-goto-idx')), true);
+        document.body.classList.remove('mobile-menu-open');
+      });
+
+      document.getElementById('btnToggleMenu').addEventListener('click', () => {
+        if (window.innerWidth <= 900) document.body.classList.toggle('mobile-menu-open');
+        else toggleMenu();
+      });
+      document.getElementById('btnMobileMenu').addEventListener('click', () => document.body.classList.toggle('mobile-menu-open'));
+      document.getElementById('modeScroll').addEventListener('click', () => setPresentationMode('scroll'));
+      document.getElementById('modeDeck').addEventListener('click', () => setPresentationMode('deck'));
+      document.getElementById('btnMobileMode').addEventListener('click', () => setPresentationMode(state.mode === 'deck' ? 'scroll' : 'deck'));
+      document.getElementById('btnRailMode').addEventListener('click', () => setPresentationMode(state.mode === 'deck' ? 'scroll' : 'deck'));
+
+      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+        btn.addEventListener('click', () => setTheme(btn.getAttribute('data-theme-set')));
+      });
+
+      document.getElementById('btnFocus').addEventListener('click', (e) => {
+        state.focusMode = !state.focusMode;
+        document.body.classList.toggle('focus-mode', state.focusMode);
+        e.currentTarget.classList.toggle('active', state.focusMode);
+      });
+      document.getElementById('btnBlueprint').addEventListener('click', (e) => {
+        state.blueprintMode = !state.blueprintMode;
+        document.body.classList.toggle('blueprint-mode', state.blueprintMode);
+        e.currentTarget.classList.toggle('active', state.blueprintMode);
+      });
+
+      document.getElementById('btnCatalog').addEventListener('click', () => openCatalogModal(state.activeIndex || 1));
+      document.getElementById('btnCloseCatalog').addEventListener('click', () => document.getElementById('catalogModal').classList.remove('open'));
+      document.getElementById('catalogTargetSelect').addEventListener('change', (e) => renderCatalogCards(Number(e.target.value)));
+
+      document.getElementById('btnSchema').addEventListener('click', () => {
+        document.getElementById('schemaPre').textContent = JSON.stringify(REPORT_DATA, null, 2);
+        document.getElementById('schemaModal').classList.add('open');
+      });
+      document.getElementById('btnCloseSchema').addEventListener('click', () => document.getElementById('schemaModal').classList.remove('open'));
+      document.getElementById('btnCopySchema').addEventListener('click', () => copyText(JSON.stringify(REPORT_DATA, null, 2), 'JSON이 클립보드에 복사되었습니다.'));
+
+      /* 글꼴 크기 조정 패널 이벤트 */
+      document.getElementById('btnTypoPanel').addEventListener('click', () => toggleTypoPanel());
+      document.getElementById('btnCloseTypo').addEventListener('click', () => toggleTypoPanel(false));
+      document.getElementById('btnTypoAllDown').addEventListener('click', () => {
+        TYPO_TOKENS.forEach((t) => applyTypoToken(t.key, typoState[t.key] - 1));
+        renderTypoPanel();
+      });
+      document.getElementById('btnTypoAllUp').addEventListener('click', () => {
+        TYPO_TOKENS.forEach((t) => applyTypoToken(t.key, typoState[t.key] + 1));
+        renderTypoPanel();
+      });
+      document.getElementById('btnTypoReset').addEventListener('click', () => {
+        try { localStorage.removeItem(DOC_STORAGE_KEY); } catch (_) {}
+        TYPO_TOKENS.forEach((t) => {
+          typoState[t.key] = t.def;
+          document.documentElement.style.removeProperty(t.key);
+        });
+        renderTypoPanel();
+        showToast('템플릿 기본 글꼴 크기로 복원했습니다.');
+      });
+      document.getElementById('btnTypoCopyCurrent').addEventListener('click', () => {
+        const payload = getTypoPayloadMap();
+        try { localStorage.setItem(DOC_STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
+        const prompt = [
+          `현재 보고서("${REPORT_DATA.meta.shortTitle || REPORT_DATA.meta.title}")에만 아래 글꼴 크기를 적용해줘.`,
+          `해당 보고서 폴더의 *_data.json 안 meta.typography에 아래 값을 반영하고, uv run Templates/build_report.py로 다시 빌드해줘.`,
+          JSON.stringify({ typography: payload }, null, 2)
+        ].join('\n');
+        copyText(prompt, '현재 보고서 반영 명령이 복사되었습니다. Antigravity 채팅창에 붙여넣으세요.');
+      });
+      document.getElementById('btnTypoCopyTemplate').addEventListener('click', () => {
+        const payload = getTypoPayloadMap();
+        try {
+          localStorage.setItem(DEFAULT_STORAGE_KEY, JSON.stringify(payload));
+          localStorage.removeItem(DOC_STORAGE_KEY);
+        } catch (_) {}
+        const cssLines = TYPO_TOKENS.map((t) => `  ${t.key}: ${typoState[t.key]}px; /* ${t.label} */`).join('\n');
+        const prompt = [
+          `Templates/report_shell.html의 :root 기본 글꼴 토큰(--text-xs ~ --text-3xl)을 아래 크기로 Default 저장해줘.`,
+          `저장 후 현재 보고서도 uv run Templates/build_report.py로 다시 빌드해줘.`,
+          cssLines
+        ].join('\n');
+        copyText(prompt, '템플릿(Default) 반영 명령이 복사되었습니다. Antigravity 채팅창에 붙여넣으세요.');
+      });
+
+      btnPrevSlide.addEventListener('click', () => setActiveSlide(state.activeIndex - 1));
+      btnNextSlide.addEventListener('click', () => setActiveSlide(state.activeIndex + 1));
+      document.getElementById('btnDeckFullscreen').addEventListener('click', toggleFullscreen);
+      document.getElementById('btnScrollFullscreen').addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncFullscreenButtons);
+
+      document.getElementById('btnCloseLightbox').addEventListener('click', () => document.getElementById('lightboxModal').classList.remove('open'));
+      document.getElementById('btnLightboxPrev').addEventListener('click', () => { if (state.lightboxIdx > 0) { state.lightboxIdx -= 1; renderLightbox(); } });
+      document.getElementById('btnLightboxNext').addEventListener('click', () => { if (state.lightboxIdx < state.lightboxItems.length - 1) { state.lightboxIdx += 1; renderLightbox(); } });
+
+      ['lightboxModal', 'catalogModal', 'schemaModal'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) e.target.classList.remove('open'); });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['lightboxModal', 'catalogModal', 'schemaModal'].forEach((id) => document.getElementById(id).classList.remove('open'));
+          toggleTypoPanel(false);
+          return;
+        }
+        if (document.getElementById('lightboxModal').classList.contains('open')) {
+          if (e.key === 'ArrowLeft') document.getElementById('btnLightboxPrev').click();
+          if (e.key === 'ArrowRight') document.getElementById('btnLightboxNext').click();
+          return;
+        }
+        if (document.querySelector('.modal-backdrop.open')) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+        if (state.mode === 'deck') {
+          if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            e.preventDefault();
+            setActiveSlide(state.activeIndex + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            setActiveSlide(state.activeIndex - 1);
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            stageContainer.scrollBy({ top: 140, behavior: 'smooth' });
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            stageContainer.scrollBy({ top: -140, behavior: 'smooth' });
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            stageContainer.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            stageContainer.scrollTo({ top: stageContainer.scrollHeight, behavior: 'smooth' });
+          }
+        }
+        if ((e.key === 'm' || e.key === 'M') && window.innerWidth > 900) toggleMenu();
+        if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      let touchStartX = 0;
+      stageContainer.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      stageContainer.addEventListener('touchend', (e) => {
+        if (state.mode !== 'deck') return;
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 55) setActiveSlide(state.activeIndex + (diff > 0 ? 1 : -1));
+      }, { passive: true });
+
+      initTypography();
+      renderSidebarMeta();
+      renderStage();
+    })();
+  </script>
+</body>
+</html>
